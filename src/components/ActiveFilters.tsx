@@ -69,16 +69,16 @@ export default function ActiveFilters({ brands, types, genders, notes, minPrice,
   if (chips.length === 0) return null
 
   return (
-    <div className="flex flex-wrap items-center gap-2 mb-5">
+    <div className="flex flex-wrap items-center gap-2.5 mb-5">
       {chips.map((chip, i) => (
         <span
           key={i}
-          className="inline-flex items-center gap-1.5 bg-obsidian-900 text-cream text-xs px-3 py-1.5 border border-obsidian-700"
+          className="neu-inset-cream inline-flex items-center gap-1.5 text-[#1e1610] text-xs px-3 py-1.5"
         >
           {chip.label}
           <button
             onClick={chip.onRemove}
-            className="text-obsidian-400 hover:text-gold-400 transition-colors leading-none"
+            className="text-[#75624e] hover:text-[#B8762A] transition-colors leading-none"
             aria-label={`Remove ${chip.label} filter`}
           >
             ×
@@ -87,7 +87,7 @@ export default function ActiveFilters({ brands, types, genders, notes, minPrice,
       ))}
       <button
         onClick={clearAll}
-        className="text-xs text-obsidian-400 hover:text-gold-500 transition-colors underline"
+        className="text-xs text-[#75624e] hover:text-[#B8762A] transition-colors underline"
       >
         Clear all
       </button>

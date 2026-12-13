@@ -126,16 +126,15 @@ export default async function NotesPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2.5">
                   {catNotes.map(note => (
                     <Link
                       key={note.id}
                       href={`/note/${note.slug}`}
                       className={`
-                        inline-flex items-center gap-1.5 px-4 py-2 border rounded-full
-                        text-sm font-sans transition-all duration-200
-                        ${colors.border} ${colors.bg} ${colors.text} ${colors.hover}
-                        hover:shadow-sm
+                        neu-btn-cream inline-flex items-center gap-1.5 px-4 py-2 rounded-full
+                        text-sm font-sans transition-all duration-200 hover:-translate-y-0.5
+                        ${colors.text}
                       `}
                     >
                       {note.name}

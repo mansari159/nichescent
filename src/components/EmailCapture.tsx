@@ -70,25 +70,25 @@ export default function EmailCapture({
 
   return (
     <form onSubmit={handleSubmit} className={`w-full max-w-sm mx-auto ${className}`}>
-      <div className="flex gap-0">
+      <div className="flex gap-2">
         <input
           type="email"
           value={email}
           onChange={e => { setEmail(e.target.value); setStatus('idle'); setErrorMsg('') }}
           placeholder={placeholder}
           disabled={status === 'loading'}
-          className="flex-1 px-4 py-3 bg-white border border-obsidian-200 text-sm text-obsidian-900 placeholder:text-obsidian-300 focus:outline-none focus:border-gold-400 disabled:opacity-60 transition-colors"
+          className="neu-inset-cream flex-1 px-4 py-3 text-sm text-[#1e1610] placeholder:text-[#8a7560] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A] disabled:opacity-60 transition-all"
           aria-label="Email address"
           required
         />
         <button
           type="submit"
           disabled={status === 'loading' || !email.trim()}
-          className="px-5 py-3 bg-obsidian-900 text-cream text-xs tracking-widest uppercase hover:bg-gold-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0"
+          className="neu-btn-amber px-5 py-3 font-mono text-xs tracking-widest uppercase disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap shrink-0"
         >
           {status === 'loading' ? (
             <span className="flex items-center gap-2">
-              <span className="w-3.5 h-3.5 border border-cream border-t-transparent rounded-full animate-spin" />
+              <span className="w-3.5 h-3.5 border border-[#0e0b08] border-t-transparent rounded-full animate-spin" />
               Saving…
             </span>
           ) : buttonText}

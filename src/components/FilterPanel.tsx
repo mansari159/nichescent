@@ -44,23 +44,26 @@ export default function FilterPanel({ className = '' }: FilterPanelProps) {
   const active = (key: string, value: string) => params.get(key) === value;
 
   const ChipRow = ({ label, items, paramKey }: { label: string; items: string[]; paramKey: string }) => (
-    <div className="mb-3">
-      <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-2" style={{ color: 'var(--dark-muted)' }}>{label}</p>
+    <div className="mb-3.5">
+      <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-2" style={{ color: '#9a8370' }}>{label}</p>
       <div className="flex flex-wrap gap-2">
-        {items.map(item => (
-          <button
-            key={item}
-            onClick={() => toggle(paramKey, item)}
-            className="font-mono text-[9px] tracking-wide uppercase px-3 py-1.5 transition-all duration-150"
-            style={{
-              border: `1px solid ${active(paramKey, item) ? 'var(--amber)' : 'var(--dark-border)'}`,
-              color: active(paramKey, item) ? 'var(--amber)' : 'var(--dark-muted)',
-              backgroundColor: active(paramKey, item) ? 'rgba(184,118,42,0.08)' : 'transparent',
-            }}
-          >
-            {LABEL[item] ?? item}
-          </button>
-        ))}
+        {items.map(item => {
+          const isActive = active(paramKey, item);
+          return (
+            <button
+              key={item}
+              onClick={() => toggle(paramKey, item)}
+              className={`font-mono text-[9px] tracking-wide uppercase px-3.5 py-1.5 rounded-xl transition-all duration-150 ${
+                isActive ? 'neu-inset-dark border-[#B8762A]/70' : 'neu-btn-dark hover:border-[#B8762A]/40'
+              }`}
+              style={{
+                color: isActive ? '#B8762A' : '#a89380',
+              }}
+            >
+              {LABEL[item] ?? item}
+            </button>
+          );
+        })}
       </div>
     </div>
   );
@@ -73,21 +76,25 @@ export default function FilterPanel({ className = '' }: FilterPanelProps) {
 
       {/* Sort */}
       <div>
-        <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-2" style={{ color: 'var(--dark-muted)' }}>Sort</p>
+        <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-2" style={{ color: '#9a8370' }}>Sort</p>
         <div className="flex flex-wrap gap-2">
-          {SORT_OPTIONS.map(({ value, label }) => (
-            <button
-              key={value}
-              onClick={() => toggle('sort', value)}
-              className="font-mono text-[9px] tracking-wide uppercase px-3 py-1.5 transition-all duration-150"
-              style={{
-                border: `1px solid ${active('sort', value) ? 'var(--amber)' : 'var(--dark-border)'}`,
-                color: active('sort', value) ? 'var(--amber)' : 'var(--dark-muted)',
-              }}
-            >
-              {label}
-            </button>
-          ))}
+          {SORT_OPTIONS.map(({ value, label }) => {
+            const isActive = active('sort', value);
+            return (
+              <button
+                key={value}
+                onClick={() => toggle('sort', value)}
+                className={`font-mono text-[9px] tracking-wide uppercase px-3.5 py-1.5 rounded-xl transition-all duration-150 ${
+                  isActive ? 'neu-inset-dark border-[#B8762A]/70' : 'neu-btn-dark hover:border-[#B8762A]/40'
+                }`}
+                style={{
+                  color: isActive ? '#B8762A' : '#a89380',
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>

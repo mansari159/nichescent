@@ -132,10 +132,10 @@ export default function DiscoverClient({ initialFragrances, initialTotal }: Disc
 
             {/* CSS masonry grid */}
             <div
-              className="px-6 py-6 max-w-7xl mx-auto"
+              className="px-6 py-8 max-w-7xl mx-auto"
               style={{
                 columns: 'var(--cols, 4)',
-                columnGap: '1px',
+                columnGap: '20px',
               }}
             >
               <style>{`
@@ -146,7 +146,7 @@ export default function DiscoverClient({ initialFragrances, initialTotal }: Disc
               `}</style>
 
               {fragrances.map((f, i) => (
-                <div key={f.id} style={{ breakInside: 'avoid', marginBottom: '1px' }}>
+                <div key={f.id} style={{ breakInside: 'avoid', marginBottom: '20px' }}>
                   <FragranceCard
                     fragrance={f}
                     onExpand={setExpanded}

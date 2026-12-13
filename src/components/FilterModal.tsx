@@ -88,20 +88,20 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
       <div className="absolute inset-0 bg-obsidian-950/60 backdrop-blur-sm" onClick={onClose} />
 
       {/* Modal */}
-      <div className="relative w-full sm:w-[540px] max-h-[90vh] sm:max-h-[80vh] bg-cream border border-obsidian-200 shadow-2xl flex flex-col overflow-hidden sm:rounded-none">
+      <div className="neu-card-cream relative w-full sm:w-[540px] max-h-[90vh] sm:max-h-[80vh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-obsidian-100 shrink-0">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#e0cdb5]/70 shrink-0">
           <div className="flex items-center gap-3">
-            <span className="text-obsidian-900 font-serif text-xl font-light">Filters</span>
+            <span className="text-[#1e1610] font-serif text-xl font-light">Filters</span>
             {activeCount > 0 && (
-              <span className="text-[10px] tracking-widest uppercase bg-gold-500 text-white px-2 py-0.5">
+              <span className="rounded-lg text-[10px] tracking-widest uppercase bg-[#B8762A] text-[#0e0b08] px-2.5 py-0.5 font-medium">
                 {activeCount} active
               </span>
             )}
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center text-obsidian-400 hover:text-obsidian-900 transition-colors"
+            className="neu-btn-cream w-8 h-8 flex items-center justify-center text-[#3a2e22]"
             aria-label="Close filters"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -114,18 +114,18 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
         <div className="overflow-y-auto flex-1 px-6 py-6 space-y-8">
           {/* Vibe */}
           <section>
-            <p className="text-[10px] tracking-widest uppercase text-obsidian-400 mb-3">Scent Vibe</p>
-            <div className="grid grid-cols-2 gap-2">
+            <p className="text-[10px] tracking-widest uppercase text-[#75624e] mb-3">Scent Vibe</p>
+            <div className="grid grid-cols-2 gap-2.5">
               {vibes.map(vibe => {
                 const active = (local.vibes ?? []).includes(vibe.slug)
                 return (
                   <button
                     key={vibe.slug}
                     onClick={() => toggle('vibes', vibe.slug)}
-                    className={`text-left px-3 py-2.5 text-sm border transition-all duration-150 ${
+                    className={`text-left px-3.5 py-2.5 text-sm rounded-xl transition-all duration-150 ${
                       active
-                        ? 'bg-obsidian-900 text-cream border-obsidian-900'
-                        : 'bg-white text-obsidian-700 border-obsidian-200 hover:border-obsidian-400'
+                        ? 'neu-inset-cream text-[#1e1610] font-medium border-[#B8762A]/60'
+                        : 'neu-btn-cream text-[#3a2e22]'
                     }`}
                   >
                     {vibe.name}
@@ -137,18 +137,18 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
 
           {/* Price Range */}
           <section>
-            <p className="text-[10px] tracking-widest uppercase text-obsidian-400 mb-3">Price Range</p>
-            <div className="flex gap-2">
+            <p className="text-[10px] tracking-widest uppercase text-[#75624e] mb-3">Price Range</p>
+            <div className="flex gap-2.5">
               {PRICE_RANGES.map(p => {
                 const active = local.priceRange === p.value
                 return (
                   <button
                     key={p.value}
                     onClick={() => setLocal(prev => ({ ...prev, priceRange: active ? undefined : p.value as SearchFilters['priceRange'] }))}
-                    className={`flex-1 py-3 text-center border transition-all duration-150 ${
+                    className={`flex-1 py-3 text-center rounded-xl transition-all duration-150 ${
                       active
-                        ? 'bg-obsidian-900 text-cream border-obsidian-900'
-                        : 'bg-white text-obsidian-700 border-obsidian-200 hover:border-obsidian-400'
+                        ? 'neu-inset-cream text-[#1e1610] font-medium border-[#B8762A]/60'
+                        : 'neu-btn-cream text-[#3a2e22]'
                     }`}
                   >
                     <span className="font-serif text-lg block">{p.label}</span>
@@ -161,18 +161,18 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
 
           {/* Fragrance Type */}
           <section>
-            <p className="text-[10px] tracking-widest uppercase text-obsidian-400 mb-3">Fragrance Type</p>
-            <div className="grid grid-cols-2 gap-2">
+            <p className="text-[10px] tracking-widest uppercase text-[#75624e] mb-3">Fragrance Type</p>
+            <div className="grid grid-cols-2 gap-2.5">
               {FRAGRANCE_TYPES.map(type => {
                 const active = (local.types as string[] ?? []).includes(type.value)
                 return (
                   <button
                     key={type.value}
                     onClick={() => toggle('types', type.value)}
-                    className={`text-left px-3 py-2 text-sm border transition-all duration-150 ${
+                    className={`text-left px-3.5 py-2 text-sm rounded-xl transition-all duration-150 ${
                       active
-                        ? 'bg-obsidian-900 text-cream border-obsidian-900'
-                        : 'bg-white text-obsidian-700 border-obsidian-200 hover:border-obsidian-400'
+                        ? 'neu-inset-cream text-[#1e1610] font-medium border-[#B8762A]/60'
+                        : 'neu-btn-cream text-[#3a2e22]'
                     }`}
                   >
                     {type.label}
@@ -184,18 +184,18 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
 
           {/* Gender */}
           <section>
-            <p className="text-[10px] tracking-widest uppercase text-obsidian-400 mb-3">Gender</p>
-            <div className="flex gap-2">
+            <p className="text-[10px] tracking-widest uppercase text-[#75624e] mb-3">Gender</p>
+            <div className="flex gap-2.5">
               {GENDERS.map(g => {
                 const active = (local.genders as string[] ?? []).includes(g.value)
                 return (
                   <button
                     key={g.value}
                     onClick={() => toggle('genders', g.value)}
-                    className={`flex-1 py-2.5 text-sm border transition-all duration-150 ${
+                    className={`flex-1 py-2.5 text-sm rounded-xl transition-all duration-150 ${
                       active
-                        ? 'bg-obsidian-900 text-cream border-obsidian-900'
-                        : 'bg-white text-obsidian-700 border-obsidian-200 hover:border-obsidian-400'
+                        ? 'neu-inset-cream text-[#1e1610] font-medium border-[#B8762A]/60'
+                        : 'neu-btn-cream text-[#3a2e22]'
                     }`}
                   >
                     {g.label}
@@ -207,16 +207,16 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
         </div>
 
         {/* Footer */}
-        <div className="flex gap-3 px-6 py-5 border-t border-obsidian-100 shrink-0">
+        <div className="flex gap-3 px-6 py-5 border-t border-[#e0cdb5]/70 shrink-0">
           <button
             onClick={handleClear}
-            className="flex-1 py-3 border border-obsidian-300 text-obsidian-600 text-sm tracking-widest uppercase hover:bg-obsidian-50 transition-colors"
+            className="neu-btn-cream flex-1 py-3 text-[#3a2e22] text-sm tracking-widest uppercase"
           >
             Clear All
           </button>
           <button
             onClick={handleApply}
-            className="flex-[2] py-3 bg-obsidian-900 text-cream text-sm tracking-widest uppercase hover:bg-obsidian-700 transition-colors"
+            className="neu-btn-amber flex-[2] py-3 text-sm font-mono tracking-widest uppercase"
           >
             Apply Filters{activeCount > 0 ? ` (${activeCount})` : ''}
           </button>

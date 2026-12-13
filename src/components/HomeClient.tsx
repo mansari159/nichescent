@@ -141,7 +141,7 @@ export default function HomeClient({ initialFragrances, initialTotal }: HomeClie
             Loading…
           </p>
         )}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
           {fragrances.map((f, i) => (
             <FragranceCard
               key={f.id}

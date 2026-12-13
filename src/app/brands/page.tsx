@@ -62,26 +62,26 @@ export default async function BrandsPage() {
           <section className="mb-16">
             <p className="text-[10px] tracking-widest uppercase text-obsidian-400 mb-2">Most popular</p>
             <h2 className="font-serif text-3xl text-obsidian-900 font-light mb-8">Featured Houses</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
               {featured.map(brand => {
                 const logoUrl = getBrandLogoUrl(brand)
                 return (
                   <Link
                     key={brand.id}
                     href={`/brand/${brand.slug}`}
-                    className="group bg-white border border-obsidian-100 hover:border-gold-300 hover:shadow-sm transition-all p-5 flex flex-col items-center text-center"
+                    className="neu-card-cream group p-5 flex flex-col items-center text-center hover:-translate-y-0.5"
                   >
-                    <div className="w-14 h-14 flex items-center justify-center mb-3 bg-obsidian-50 rounded-sm overflow-hidden">
+                    <div className="neu-image-stage-cream w-14 h-14 flex items-center justify-center mb-3">
                       {logoUrl ? (
                         <BrandLogoImage src={logoUrl} name={brand.name} size={40} />
                       ) : (
-                        <span className="font-serif text-xl text-obsidian-400">{brand.name.charAt(0)}</span>
+                        <span className="font-serif text-xl text-[#75624e]">{brand.name.charAt(0)}</span>
                       )}
                     </div>
-                    <p className="font-serif text-sm text-obsidian-900 group-hover:text-gold-600 transition-colors leading-snug">
+                    <p className="font-serif text-sm text-[#1e1610] group-hover:text-[#B8762A] transition-colors leading-snug">
                       {brand.name}
                     </p>
-                    <p className="text-[10px] text-obsidian-400 mt-1">
+                    <p className="text-[10px] text-[#75624e] mt-1">
                       {brand.country ? `${getCountryFlag(brand.country)} ` : ''}
                       {brand.products_count ?? 0} items
                     </p>
@@ -93,12 +93,12 @@ export default async function BrandsPage() {
         )}
 
         {/* ── Alphabet quick-nav ────────────────────────────────────────── */}
-        <div className="flex flex-wrap gap-1 mb-10 py-4 border-y border-obsidian-100">
+        <div className="neu-inset-cream flex flex-wrap gap-1.5 mb-10 p-3">
           {letters.map(l => (
             <a
               key={l}
               href={`#letter-${l}`}
-              className="w-8 h-8 flex items-center justify-center text-xs text-obsidian-500 hover:text-obsidian-900 hover:bg-obsidian-100 transition-colors"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-xs text-[#3a2e22] hover:text-[#1e1610] hover:shadow-neu-cream-sm transition-all"
             >
               {l}
             </a>
@@ -108,31 +108,31 @@ export default async function BrandsPage() {
         {/* ── Alphabetical sections ─────────────────────────────────────── */}
         {letters.map(letter => (
           <section key={letter} id={`letter-${letter}`} className="mb-12">
-            <h3 className="font-serif text-4xl text-obsidian-200 font-light mb-4">{letter}</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <h3 className="font-serif text-4xl text-[#8a7560] font-light mb-4">{letter}</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {alphabetical[letter].map(brand => {
                 const logoUrl = getBrandLogoUrl(brand)
                 return (
                   <Link
                     key={brand.id}
                     href={`/brand/${brand.slug}`}
-                    className="group flex items-center justify-between p-4 bg-white border border-obsidian-100 hover:border-gold-300 hover:shadow-sm transition-all"
+                    className="neu-card-cream group flex items-center justify-between p-4 hover:-translate-y-0.5"
                   >
                     <div className="flex items-center gap-3">
                       {/* Logo or initial */}
-                      <div className="w-9 h-9 bg-obsidian-50 flex items-center justify-center shrink-0 overflow-hidden">
+                      <div className="neu-image-stage-cream w-10 h-10 flex items-center justify-center shrink-0">
                         {logoUrl ? (
                           <BrandLogoImage src={logoUrl} name={brand.name} size={28} />
                         ) : (
-                          <span className="font-serif text-sm text-obsidian-400">{brand.name.charAt(0)}</span>
+                          <span className="font-serif text-sm text-[#75624e]">{brand.name.charAt(0)}</span>
                         )}
                       </div>
 
                       <div>
-                        <p className="text-sm text-obsidian-900 group-hover:text-gold-600 transition-colors font-medium leading-snug">
+                        <p className="text-sm text-[#1e1610] group-hover:text-[#B8762A] transition-colors font-medium leading-snug">
                           {brand.name}
                         </p>
-                        <p className="text-[10px] text-obsidian-400 mt-0.5">
+                        <p className="text-[10px] text-[#75624e] mt-0.5">
                           {brand.country
                             ? `${getCountryFlag(brand.country)} ${getCountryName(brand.country)} · `
                             : ''}
@@ -140,7 +140,7 @@ export default async function BrandsPage() {
                         </p>
                       </div>
                     </div>
-                    <span className="text-[10px] text-obsidian-300 group-hover:text-gold-500 transition-colors tracking-widest uppercase shrink-0 ml-2">
+                    <span className="text-[10px] text-[#8a7560] group-hover:text-[#B8762A] transition-colors tracking-widest uppercase shrink-0 ml-2">
                       View →
                     </span>
                   </Link>

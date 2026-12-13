@@ -62,21 +62,19 @@ export default async function HousesPage() {
               <h2 className="font-mono text-[10px] tracking-[0.25em] uppercase mb-6" style={{ color: 'var(--amber)' }}>
                 {HOUSE_TYPE_LABEL[type]}
               </h2>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px"
-                style={{ border: '1px solid var(--dark-border)' }}>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
                 {group.map(h => (
                   <Link
                     key={h.id}
                     href={`/house/${h.slug}`}
-                    className="p-5 transition-colors duration-200 group"
-                    style={{ backgroundColor: 'var(--dark-surface)', border: '1px solid var(--dark-border)' }}
+                    className="neu-card-dark p-5 group hover:-translate-y-0.5"
                   >
                     <p className="font-display text-lg mb-1 transition-colors duration-200 group-hover:text-[#B8762A]"
                       style={{ color: 'var(--dark-heading)' }}>
                       {h.name}
                     </p>
                     {h.origin_country && (
-                      <p className="font-mono text-[9px] tracking-widest uppercase" style={{ color: 'var(--dark-muted)' }}>
+                      <p className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#9a8370' }}>
                         {h.origin_country}
                       </p>
                     )}

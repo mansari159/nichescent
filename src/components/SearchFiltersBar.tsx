@@ -134,30 +134,30 @@ export default function SearchFiltersBar({
 
   // ── Chip styles ─────────────────────────────────────────────────────────────
   const chip = (active: boolean) =>
-    `inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border transition-all duration-150 cursor-pointer select-none whitespace-nowrap ${
+    `inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs rounded-xl transition-all duration-150 cursor-pointer select-none whitespace-nowrap ${
       active
-        ? 'bg-obsidian-900 text-cream border-obsidian-900'
-        : 'bg-white text-obsidian-600 border-obsidian-200 hover:border-obsidian-400 hover:text-obsidian-900'
+        ? 'neu-inset-cream text-[#1e1610] font-medium border-[#B8762A]/60'
+        : 'neu-btn-cream text-[#3a2e22]'
     }`
 
   return (
-    <div className="bg-white border-b border-obsidian-100">
-      <div className="max-w-7xl mx-auto px-4 py-3">
-        <div className="flex flex-wrap items-center gap-2">
+    <div className="bg-[#f5ede0] border-b border-[#e0cdb5]/70 shadow-neu-cream-sm">
+      <div className="max-w-7xl mx-auto px-4 py-3.5">
+        <div className="flex flex-wrap items-center gap-2.5">
 
           {/* ── Sort ─────────────────────────────────────────────────────── */}
           <div className="relative shrink-0">
             <select
               value={activeSort}
               onChange={e => setSort(e.target.value)}
-              className="appearance-none bg-obsidian-900 text-cream text-xs tracking-wide px-3 py-1.5 pr-7 focus:outline-none cursor-pointer border border-obsidian-900"
+              className="neu-btn-cream appearance-none text-[#1e1610] text-xs tracking-wide px-3.5 py-1.5 pr-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A] cursor-pointer"
             >
               {SORT_OPTIONS.map(o => (
                 <option key={o.value} value={o.value}>{o.label}</option>
               ))}
             </select>
             <div className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2">
-              <svg className="w-2.5 h-2.5 text-cream/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-2.5 h-2.5 text-[#75624e]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
               </svg>
             </div>
@@ -212,9 +212,9 @@ export default function SearchFiltersBar({
 
             {/* Price popover */}
             {priceOpen && (
-              <div className="absolute top-full left-0 mt-1 bg-white border border-obsidian-200 shadow-xl z-40 w-64 p-4">
+              <div className="neu-card-cream absolute top-full left-0 mt-2 z-40 w-64 p-4">
                 {/* Presets */}
-                <p className="text-[10px] tracking-widest uppercase text-obsidian-400 mb-2">Quick ranges</p>
+                <p className="text-[10px] tracking-widest uppercase text-[#75624e] mb-2">Quick ranges</p>
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {PRICE_PRESETS.map(preset => {
                     const isActive =
@@ -224,10 +224,10 @@ export default function SearchFiltersBar({
                       <button
                         key={preset.label}
                         onClick={() => applyPricePreset(preset.min, preset.max)}
-                        className={`text-xs px-2.5 py-1 border transition-colors ${
+                        className={`text-xs px-2.5 py-1 rounded-lg transition-all ${
                           isActive
-                            ? 'bg-obsidian-900 text-cream border-obsidian-900'
-                            : 'border-obsidian-200 text-obsidian-600 hover:border-obsidian-400'
+                            ? 'neu-inset-cream text-[#1e1610] font-medium'
+                            : 'neu-btn-cream text-[#3a2e22]'
                         }`}
                       >
                         {preset.label}
@@ -237,35 +237,35 @@ export default function SearchFiltersBar({
                 </div>
 
                 {/* Custom range */}
-                <p className="text-[10px] tracking-widest uppercase text-obsidian-400 mb-2">Custom range</p>
+                <p className="text-[10px] tracking-widest uppercase text-[#75624e] mb-2">Custom range</p>
                 <div className="flex items-center gap-2 mb-3">
                   <input
                     type="number"
                     placeholder="Min"
                     value={customMin}
                     onChange={e => setCustomMin(e.target.value)}
-                    className="w-full border border-obsidian-200 px-2.5 py-1.5 text-sm text-obsidian-900 focus:outline-none focus:border-gold-500"
+                    className="neu-inset-cream w-full px-2.5 py-1.5 text-sm text-[#1e1610] focus:outline-none"
                   />
-                  <span className="text-obsidian-300 shrink-0">–</span>
+                  <span className="text-[#8a7560] shrink-0">–</span>
                   <input
                     type="number"
                     placeholder="Max"
                     value={customMax}
                     onChange={e => setCustomMax(e.target.value)}
-                    className="w-full border border-obsidian-200 px-2.5 py-1.5 text-sm text-obsidian-900 focus:outline-none focus:border-gold-500"
+                    className="neu-inset-cream w-full px-2.5 py-1.5 text-sm text-[#1e1610] focus:outline-none"
                   />
                 </div>
                 <div className="flex gap-2">
                   <button
                     onClick={applyCustomPrice}
-                    className="flex-1 bg-obsidian-900 text-cream text-xs py-1.5 hover:bg-obsidian-800 transition-colors"
+                    className="neu-btn-amber flex-1 text-xs py-1.5 font-mono uppercase tracking-wider"
                   >
                     Apply
                   </button>
                   {hasPriceFilter && (
                     <button
                       onClick={clearPrice}
-                      className="text-xs text-obsidian-400 hover:text-obsidian-700 px-3 border border-obsidian-200 transition-colors"
+                      className="neu-btn-cream text-xs text-[#3a2e22] px-3"
                     >
                       Clear
                     </button>

@@ -65,10 +65,12 @@ export default async function FragrancePage({ params }: { params: { slug: string
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          {/* Image */}
-          <div className="relative w-full" style={{ aspectRatio: '3/4' }}>
-            <Image src={img} alt={frag.name} fill className="object-cover" priority
-              onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder.jpg'; }} />
+          {/* Studio-lit image pedestal */}
+          <div className="neu-card-cream p-4 self-start">
+            <div className="neu-image-stage-cream w-full" style={{ aspectRatio: '3/4' }}>
+              <Image src={img} alt={frag.name} fill className="object-contain p-6 drop-shadow-[0_14px_24px_rgba(30,22,16,0.22)]" priority
+                onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder.jpg'; }} />
+            </div>
           </div>
 
           {/* Details */}
@@ -87,9 +89,9 @@ export default async function FragrancePage({ params }: { params: { slug: string
 
             {/* Clone backlink */}
             {original && (
-              <div className="mb-6 p-4" style={{ backgroundColor: 'var(--cream-surface)', border: '1px solid var(--cream-border)' }}>
-                <p className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: 'var(--dark-muted)' }}>Clone of</p>
-                <Link href={`/fragrance/${original.slug}`} className="font-display text-lg transition-colors" style={{ color: 'var(--cream-heading)' }}>
+              <div className="neu-inset-cream mb-6 p-4">
+                <p className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: '#75624e' }}>Clone of</p>
+                <Link href={`/fragrance/${original.slug}`} className="font-display text-lg hover:text-[#B8762A] transition-colors" style={{ color: 'var(--cream-heading)' }}>
                   {original.name} — {original.house_name}
                 </Link>
               </div>
@@ -102,8 +104,8 @@ export default async function FragrancePage({ params }: { params: { slug: string
                 { label: 'Gender', value: frag.gender ?? '—' },
                 { label: 'Rating', value: frag.community_rating ? `${frag.community_rating}/10` : '—' },
               ].map(({ label, value }) => (
-                <div key={label} style={{ borderLeft: '2px solid var(--cream-border)', paddingLeft: '12px' }}>
-                  <p className="font-mono text-[8px] tracking-widest uppercase mb-1" style={{ color: 'var(--cream-text)' }}>{label}</p>
+                <div key={label} className="neu-inset-cream p-3">
+                  <p className="font-mono text-[8px] tracking-widest uppercase mb-1" style={{ color: '#75624e' }}>{label}</p>
                   <p className="font-mono text-sm" style={{ color: 'var(--cream-heading)' }}>{String(value)}</p>
                 </div>
               ))}
@@ -125,8 +127,8 @@ export default async function FragrancePage({ params }: { params: { slug: string
                 <p className="font-mono text-[8px] tracking-widest uppercase mb-2" style={{ color: 'var(--cream-text)' }}>Mood</p>
                 <div className="flex flex-wrap gap-2">
                   {frag.mood_tags.map((t: string) => (
-                    <span key={t} className="font-mono text-[9px] tracking-widest uppercase px-2 py-1"
-                      style={{ border: '1px solid var(--cream-border)', color: 'var(--cream-text)' }}>{t}</span>
+                    <span key={t} className="neu-inset-cream font-mono text-[9px] tracking-widest uppercase px-3 py-1"
+                      style={{ color: 'var(--cream-text)' }}>{t}</span>
                   ))}
                 </div>
               </div>
@@ -138,8 +140,8 @@ export default async function FragrancePage({ params }: { params: { slug: string
                 <p className="font-mono text-[8px] tracking-widest uppercase mb-2" style={{ color: 'var(--cream-text)' }}>Occasion</p>
                 <div className="flex flex-wrap gap-2">
                   {frag.occasion_tags.map((t: string) => (
-                    <span key={t} className="font-mono text-[9px] tracking-widest uppercase px-2 py-1"
-                      style={{ border: '1px solid var(--cream-border)', color: 'var(--cream-text)' }}>{t}</span>
+                    <span key={t} className="neu-inset-cream font-mono text-[9px] tracking-widest uppercase px-3 py-1"
+                      style={{ color: 'var(--cream-text)' }}>{t}</span>
                   ))}
                 </div>
               </div>
@@ -151,8 +153,8 @@ export default async function FragrancePage({ params }: { params: { slug: string
                 <p className="font-mono text-[8px] tracking-widest uppercase mb-2" style={{ color: 'var(--cream-text)' }}>Season</p>
                 <div className="flex flex-wrap gap-2">
                   {frag.season_tags.map((t: string) => (
-                    <span key={t} className="font-mono text-[9px] tracking-widest uppercase px-2 py-1"
-                      style={{ border: '1px solid var(--cream-border)', color: 'var(--cream-text)' }}>{t}</span>
+                    <span key={t} className="neu-inset-cream font-mono text-[9px] tracking-widest uppercase px-3 py-1"
+                      style={{ color: 'var(--cream-text)' }}>{t}</span>
                   ))}
                 </div>
               </div>
@@ -166,8 +168,7 @@ export default async function FragrancePage({ params }: { params: { slug: string
             {/* Affiliate CTA — conditional */}
             {affiliateUrl ? (
               <a href={affiliateUrl} target="_blank" rel="noopener noreferrer nofollow"
-                className="block w-full text-center font-mono text-[11px] tracking-widest uppercase py-4 mb-4 transition-colors"
-                style={{ backgroundColor: 'var(--amber)', color: 'var(--dark-bg)' }}>
+                className="neu-btn-amber block w-full text-center font-mono text-[11px] tracking-widest uppercase py-4 mb-4">
                 Buy Now
               </a>
             ) : (

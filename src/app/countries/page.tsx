@@ -192,7 +192,7 @@ export default async function CountriesPage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
               {byRegion[region]
                 .sort((a, b) => b.count - a.count)
                 .map(country => {
@@ -202,21 +202,23 @@ export default async function CountriesPage() {
                     <Link
                       key={country.code}
                       href={`/country/${meta.slug}`}
-                      className="group relative aspect-[3/4] overflow-hidden block"
+                      className="neu-card-cream group p-2 block hover:-translate-y-0.5"
                     >
-                      <Image
-                        src={COUNTRY_IMAGES[country.code] ?? FALLBACK_IMAGE}
-                        alt={meta.name}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/80 via-obsidian-950/20 to-transparent group-hover:from-obsidian-950/90 transition-all duration-300" />
-                      <div className="absolute bottom-4 left-4 right-4">
-                        <p className="font-serif text-lg text-cream font-light">{meta.name}</p>
-                        <p className="text-[10px] tracking-widest uppercase text-obsidian-400 mt-0.5">
-                          {country.count} {country.count === 1 ? 'brand' : 'brands'}
-                        </p>
+                      <div className="relative aspect-[3/4] rounded-xl overflow-hidden">
+                        <Image
+                          src={COUNTRY_IMAGES[country.code] ?? FALLBACK_IMAGE}
+                          alt={meta.name}
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform duration-500"
+                          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#141008]/85 via-[#141008]/20 to-transparent group-hover:from-[#141008]/90 transition-all duration-300" />
+                        <div className="absolute bottom-4 left-4 right-4">
+                          <p className="font-serif text-lg text-[#f5ede0] font-light">{meta.name}</p>
+                          <p className="text-[10px] tracking-widest uppercase text-[#e0d0b8]/75 mt-0.5">
+                            {country.count} {country.count === 1 ? 'brand' : 'brands'}
+                          </p>
+                        </div>
                       </div>
                     </Link>
                   )

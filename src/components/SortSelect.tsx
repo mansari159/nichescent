@@ -16,7 +16,7 @@ export default function SortSelect({ value }: Props) {
       <select
         defaultValue={value}
         onChange={handleChange}
-        className="appearance-none bg-white border border-obsidian-200 text-obsidian-700 text-xs tracking-wide uppercase px-4 py-2.5 pr-8 focus:outline-none focus:border-gold-500 cursor-pointer hover:border-obsidian-400 transition-colors"
+        className="neu-btn-cream appearance-none text-[#1e1610] text-xs tracking-wide uppercase px-4 py-2.5 pr-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A] cursor-pointer"
       >
         <option value="relevance">Most Relevant</option>
         <option value="price_asc">Price: Low to High</option>

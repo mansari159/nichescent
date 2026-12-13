@@ -36,19 +36,18 @@ export default async function OriginsPage() {
           Fragrance traditions by country — from Grasse to Kannauj to Dubai.
         </p>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {countries.map(({ code, count }) => (
             <Link
               key={code}
               href={`/origin/${code.toLowerCase()}`}
-              className="p-6 transition-all duration-200 group"
-              style={{ backgroundColor: '#141008', border: '1px solid #3a2a1a' }}
+              className="neu-card-dark p-6 group hover:-translate-y-0.5"
             >
               <p className="font-display text-2xl mb-1 transition-colors group-hover:text-[#B8762A]"
                 style={{ color: '#f2e8d8' }}>
                 {code}
               </p>
-              <p className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#8a7060' }}>
+              <p className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#9a8370' }}>
                 {count} house{count !== 1 ? 's' : ''}
               </p>
             </Link>

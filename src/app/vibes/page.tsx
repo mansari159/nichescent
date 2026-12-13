@@ -140,7 +140,7 @@ export default function VibesPage() {
               <Link
                 key={vibe.slug}
                 href={`/vibe/${vibe.slug}`}
-                className="group relative overflow-hidden flex flex-col justify-end"
+                className="neu-card-cream group relative overflow-hidden flex flex-col justify-end hover:-translate-y-1"
                 style={{ height: 320 }}
               >
                 {/* Animated gradient background */}
@@ -188,15 +188,15 @@ export default function VibesPage() {
           <p className="label-overline text-obsidian-400 mb-2">Fragrance guidance</p>
           <h2 className="font-serif text-4xl text-obsidian-900 font-light mb-14">How to Choose Your Vibe</h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {HOW_TO_CHOOSE.map(item => (
-              <div key={item.step} className="flex gap-6">
-                <span className="font-serif text-5xl text-obsidian-100 font-light shrink-0 leading-none">
+              <div key={item.step} className="neu-card-cream p-6 flex gap-6">
+                <span className="font-serif text-5xl text-[#B8762A]/40 font-light shrink-0 leading-none">
                   {item.step}
                 </span>
                 <div>
-                  <h3 className="font-serif text-xl text-obsidian-900 font-light mb-2">{item.heading}</h3>
-                  <p className="text-sm text-obsidian-500 leading-relaxed">{item.body}</p>
+                  <h3 className="font-serif text-xl text-[#1e1610] font-light mb-2">{item.heading}</h3>
+                  <p className="text-sm text-[#3a2e22] leading-relaxed">{item.body}</p>
                 </div>
               </div>
             ))}

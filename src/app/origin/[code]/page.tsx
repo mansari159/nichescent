@@ -55,8 +55,7 @@ export default async function OriginPage({ params }: { params: { code: string } 
             <div className="flex flex-wrap gap-3">
               {houses.map(h => (
                 <Link key={h.id} href={`/house/${h.slug}`}
-                  className="font-mono text-[10px] tracking-wide uppercase px-4 py-2 transition-colors"
-                  style={{ border: '1px solid #e0cdb5', color: '#3a2e22' }}>
+                  className="neu-btn-cream font-mono text-[10px] tracking-wide uppercase px-4 py-2 text-[#3a2e22] hover:text-[#B8762A]">
                   {h.name}
                 </Link>
               ))}
@@ -67,7 +66,7 @@ export default async function OriginPage({ params }: { params: { code: string } 
           <p className="font-mono text-[10px] tracking-[0.25em] uppercase mb-8" style={{ color: '#B8762A' }}>
             Fragrances ({fragrances?.length ?? 0})
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {(fragrances ?? []).map((f, i) => (
               <Link key={f.id} href={`/fragrance/${f.slug}`}>
                 <FragranceCard fragrance={f as Fragrance} priority={i < 4} />

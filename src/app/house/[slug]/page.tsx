@@ -69,7 +69,7 @@ export default async function HousePage({ params }: { params: { slug: string } }
           <h2 className="font-mono text-[10px] tracking-[0.25em] uppercase mb-8" style={{ color: '#8a7560' }}>
             Fragrances ({fragrances?.length ?? 0})
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {(fragrances ?? []).map((f, i) => (
               <Link key={f.id} href={`/fragrance/${f.slug}`}>
                 <FragranceCard fragrance={f as Fragrance} priority={i < 4} />

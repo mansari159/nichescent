@@ -83,15 +83,15 @@ export default function FilterSidebar({ notes = [], brands = [], types = [], gen
     <div className="space-y-6">
       {/* Price */}
       <div>
-        <h3 className="text-xs tracking-widest uppercase text-obsidian-500 mb-3">Price (USD)</h3>
+        <h3 className="text-xs tracking-widest uppercase text-[#75624e] mb-3">Price (USD)</h3>
         <div className="flex items-center gap-2">
           <input type="number" placeholder="Min" value={minPrice}
             onChange={e => updatePrice('minPrice', e.target.value)}
-            className="w-full border border-obsidian-200 bg-white px-3 py-2 text-sm text-obsidian-900 focus:outline-none focus:ring-1 focus:ring-gold-500" />
-          <span className="text-obsidian-300 text-sm shrink-0">–</span>
+            className="neu-inset-cream w-full px-3 py-2 text-sm text-[#1e1610] placeholder:text-[#8a7560] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A]" />
+          <span className="text-[#8a7560] text-sm shrink-0">–</span>
           <input type="number" placeholder="Max" value={maxPrice}
             onChange={e => updatePrice('maxPrice', e.target.value)}
-            className="w-full border border-obsidian-200 bg-white px-3 py-2 text-sm text-obsidian-900 focus:outline-none focus:ring-1 focus:ring-gold-500" />
+            className="neu-inset-cream w-full px-3 py-2 text-sm text-[#1e1610] placeholder:text-[#8a7560] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A]" />
         </div>
       </div>
 
@@ -215,16 +215,16 @@ export default function FilterSidebar({ notes = [], brands = [], types = [], gen
 
       {/* ── Desktop: Sticky sidebar ── */}
       <aside className="hidden lg:block w-56 xl:w-64 shrink-0">
-        <div className="bg-white border border-obsidian-100 p-5 sticky top-4">
+        <div className="neu-card-cream p-5 sticky top-4">
           <div className="flex items-center justify-between mb-5">
             <div className="flex items-center gap-2">
-              <h2 className="text-xs tracking-widest uppercase text-obsidian-900 font-medium">Filters</h2>
+              <h2 className="text-xs tracking-widest uppercase text-[#1e1610] font-medium">Filters</h2>
               {activeCount > 0 && (
-                <span className="bg-gold-500 text-white text-[10px] px-1.5 py-0.5 rounded-full leading-none">{activeCount}</span>
+                <span className="bg-[#B8762A] text-[#0e0b08] text-[10px] font-medium px-1.5 py-0.5 rounded-full leading-none">{activeCount}</span>
               )}
             </div>
             {activeCount > 0 && (
-              <button onClick={clearAll} className="text-xs text-gold-600 hover:text-gold-700 underline">
+              <button onClick={clearAll} className="text-xs text-[#B8762A] hover:text-[#9a611f] underline">
                 Clear all
               </button>
             )}
