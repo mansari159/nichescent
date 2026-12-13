@@ -38,6 +38,16 @@
   --font-display: 'Playfair Display', Georgia, serif;
   --font-mono:    'DM Mono', 'Courier New', monospace;
   --font-body:    'Josefin Sans', system-ui, sans-serif;
+
+  /* Neumorphic shadows — Dark Espresso */
+  --neu-dark-raised:    -6px -6px 14px rgba(56, 44, 32, 0.52), 6px 6px 14px rgba(5, 3, 2, 0.88);
+  --neu-dark-raised-sm: -3px -3px 8px rgba(56, 44, 32, 0.45), 3px 3px 8px rgba(5, 3, 2, 0.85);
+  --neu-dark-inset:     inset 4px 4px 10px rgba(5, 3, 2, 0.85), inset -4px -4px 10px rgba(56, 44, 32, 0.42);
+
+  /* Neumorphic shadows — Warm Cream */
+  --neu-cream-raised:    -6px -6px 14px rgba(255, 255, 255, 0.88), 6px 6px 14px rgba(196, 178, 152, 0.72);
+  --neu-cream-raised-sm: -3px -3px 8px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(196, 178, 152, 0.65);
+  --neu-cream-inset:     inset 4px 4px 9px rgba(196, 178, 152, 0.72), inset -4px -4px 9px rgba(255, 255, 255, 0.88);
 }
 
 @tailwind base;
@@ -118,22 +128,107 @@
 @layer components {
   /* Dark-zone CTA */
   .btn-dark {
-    @apply inline-block bg-[#B8762A] text-[#0e0b08] font-mono text-[10px] tracking-widest uppercase
-           px-8 py-3.5 transition-colors duration-200 hover:bg-[#9a611f];
+    @apply inline-block rounded-xl bg-[#B8762A] text-[#0e0b08] font-mono text-[10px] tracking-widest uppercase
+           px-8 py-3.5 transition-all duration-200 hover:bg-[#c98432]
+           border border-[#d69545]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f0d4a0];
+    box-shadow: 0 6px 16px rgba(184, 118, 42, 0.28), -2px -2px 6px rgba(240, 212, 160, 0.16);
   }
+  .btn-dark:active {
+    box-shadow: inset 3px 3px 8px rgba(90, 52, 12, 0.6);
+  }
+
   /* Cream-zone CTA */
   .btn-cream {
-    @apply inline-block bg-[#1e1610] text-[#f5ede0] font-mono text-[10px] tracking-widest uppercase
-           px-8 py-3.5 transition-colors duration-200 hover:bg-[#3a2e22];
+    @apply inline-block rounded-xl bg-[#1e1610] text-[#f5ede0] font-mono text-[10px] tracking-widest uppercase
+           px-8 py-3.5 transition-all duration-200 hover:bg-[#3a2e22]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A];
+    box-shadow: var(--neu-cream-raised-sm);
   }
+  .btn-cream:active {
+    box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.6);
+  }
+
   /* Ghost button */
   .btn-ghost {
-    @apply inline-block border border-[#2a2018] text-[#6a5a48] font-mono text-[10px] tracking-widest
-           uppercase px-6 py-2.5 transition-colors duration-200 hover:border-[#B8762A] hover:text-[#B8762A];
+    @apply inline-block rounded-xl border border-[#3a2a1a] text-[#9a8370] font-mono text-[10px] tracking-widest
+           uppercase px-6 py-2.5 transition-all duration-200 hover:border-[#B8762A] hover:text-[#B8762A]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A];
+    box-shadow: var(--neu-dark-raised-sm);
   }
+  .btn-ghost:active {
+    box-shadow: var(--neu-dark-inset);
+  }
+
   /* Tier pill base */
   .tier-pill {
-    @apply inline-block font-mono text-[9px] tracking-widest uppercase px-2 py-0.5;
+    @apply inline-block rounded-lg font-mono text-[9px] tracking-widest uppercase px-2.5 py-0.5;
+  }
+
+  /* ── Dual-theme Neumorphic Surfaces ─────────────────────────────────────── */
+  .neu-card-dark {
+    @apply rounded-2xl bg-[#1e1812] border border-[#2f251b] transition-all duration-300;
+    box-shadow: var(--neu-dark-raised);
+  }
+  .neu-card-dark:hover {
+    border-color: rgba(184, 118, 42, 0.45);
+  }
+
+  .neu-card-cream {
+    @apply rounded-2xl bg-[#f5ede0] border border-[#fffaf2]/70 transition-all duration-300;
+    box-shadow: var(--neu-cream-raised);
+  }
+  .neu-card-cream:hover {
+    border-color: rgba(184, 118, 42, 0.45);
+  }
+
+  .neu-inset-dark {
+    @apply rounded-xl bg-[#16110c] border border-[#2a2017];
+    box-shadow: var(--neu-dark-inset);
+  }
+
+  .neu-inset-cream {
+    @apply rounded-xl bg-[#efe5d5] border border-[#fffaf2]/50;
+    box-shadow: var(--neu-cream-inset);
+  }
+
+  .neu-btn-dark {
+    @apply rounded-xl bg-[#1e1812] border border-[#3a2a1a] transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A];
+    box-shadow: var(--neu-dark-raised-sm);
+  }
+  .neu-btn-dark:active {
+    box-shadow: var(--neu-dark-inset);
+  }
+
+  .neu-btn-cream {
+    @apply rounded-xl bg-[#f5ede0] border border-[#fffaf2]/70 transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A];
+    box-shadow: var(--neu-cream-raised-sm);
+  }
+  .neu-btn-cream:active {
+    box-shadow: var(--neu-cream-inset);
+  }
+
+  .neu-btn-amber {
+    @apply rounded-xl bg-[#B8762A] text-[#0e0b08] border border-[#d69545]/40 transition-all duration-200
+           hover:bg-[#c98432] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f0d4a0];
+    box-shadow: 0 6px 16px rgba(184, 118, 42, 0.28), -2px -2px 6px rgba(240, 212, 160, 0.16);
+  }
+  .neu-btn-amber:active {
+    box-shadow: inset 3px 3px 8px rgba(90, 52, 12, 0.6);
+  }
+
+  /* Studio-lit image stages so fragrance bottles pop on both dark & cream */
+  .neu-image-stage-dark {
+    @apply relative rounded-xl overflow-hidden border border-[#B8762A]/25;
+    background: radial-gradient(circle at 50% 45%, #fdf7ef 0%, #efe3d0 62%, #d8c5aa 100%);
+    box-shadow: inset 0 2px 10px rgba(14, 11, 8, 0.28);
+  }
+
+  .neu-image-stage-cream {
+    @apply relative rounded-xl overflow-hidden border border-[#fffaf2]/80;
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #fdf7ef 65%, #efe3d0 100%);
+    box-shadow: var(--neu-cream-inset);
   }
 }
 

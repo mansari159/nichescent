@@ -57,28 +57,30 @@ export default function ExpandedFragranceCard({ fragrance, onClose }: ExpandedFr
       <motion.div
         key="card"
         layoutId={`card-${fragrance.id}`}
-        className="fixed inset-x-0 bottom-0 md:inset-auto md:top-1/2 md:left-1/2 z-[101] w-full md:w-[680px] md:-translate-x-1/2 md:-translate-y-1/2 overflow-y-auto"
-        style={{ maxHeight: '90vh', backgroundColor: 'var(--cream-bg)' }}
+        className="neu-card-cream fixed inset-x-0 bottom-0 md:inset-auto md:top-1/2 md:left-1/2 z-[101] w-full md:w-[680px] md:-translate-x-1/2 md:-translate-y-1/2 overflow-y-auto rounded-t-3xl md:rounded-3xl"
+        style={{ maxHeight: '90vh' }}
       >
         {/* Close */}
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 z-10 font-mono text-[10px] tracking-widest uppercase p-2 transition-colors"
+          className="neu-btn-cream absolute top-4 right-4 z-10 font-mono text-[10px] tracking-widest uppercase px-3 py-2"
           style={{ color: 'var(--cream-text)' }}
         >
           ✕ Close
         </button>
 
-        {/* Top 40%: image */}
-        <motion.div layoutId={`card-image-${fragrance.id}`} className="relative w-full" style={{ height: '40%', minHeight: '200px' }}>
-          <Image
-            src={img}
-            alt={fragrance.name}
-            fill
-            className="object-cover"
-            onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder.jpg'; }}
-          />
-        </motion.div>
+        {/* Top 40%: studio-lit image */}
+        <div className="p-4 sm:p-6 pb-0">
+          <motion.div layoutId={`card-image-${fragrance.id}`} className="neu-image-stage-cream relative w-full" style={{ height: '240px' }}>
+            <Image
+              src={img}
+              alt={fragrance.name}
+              fill
+              className="object-contain p-4 drop-shadow-[0_12px_20px_rgba(30,22,16,0.2)]"
+              onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder.jpg'; }}
+            />
+          </motion.div>
+        </div>
 
         {/* Bottom 60%: content */}
         <div className="p-5 sm:p-8">
@@ -104,8 +106,8 @@ export default function ExpandedFragranceCard({ fragrance, onClose }: ExpandedFr
           {fragrance.mood_tags?.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-6">
               {fragrance.mood_tags.map(t => (
-                <span key={t} className="font-mono text-[9px] tracking-widest uppercase px-2 py-1"
-                  style={{ border: '1px solid var(--cream-border)', color: 'var(--cream-text)' }}>
+                <span key={t} className="neu-inset-cream font-mono text-[9px] tracking-widest uppercase px-3 py-1.5"
+                  style={{ color: 'var(--cream-text)' }}>
                   {t}
                 </span>
               ))}
@@ -125,8 +127,7 @@ export default function ExpandedFragranceCard({ fragrance, onClose }: ExpandedFr
               href={affiliateUrl}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="block w-full text-center font-mono text-[11px] tracking-widest uppercase py-4 transition-colors"
-              style={{ backgroundColor: 'var(--amber)', color: 'var(--dark-bg)' }}
+              className="neu-btn-amber block w-full text-center font-mono text-[11px] tracking-widest uppercase py-4"
             >
               Buy Now
             </a>

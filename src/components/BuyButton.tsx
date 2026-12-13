@@ -12,7 +12,7 @@ export default function BuyButton({ href, productName }: Props) {
       href={href}
       target="_blank"
       rel="noopener noreferrer nofollow"
-      className="block w-full text-center py-3.5 bg-obsidian-900 text-cream text-xs tracking-widest uppercase hover:bg-gold-600 transition-colors"
+      className="neu-btn-amber block w-full text-center py-3.5 font-mono text-xs tracking-widest uppercase"
       onClick={() => track('buy_click', { product: productName })}
     >
       Purchase Now →

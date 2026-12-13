@@ -23,24 +23,24 @@ export default function ProductCard({ product, priority = false }: Props) {
   return (
     <Link
       href={`/fragrance/${product.slug}`}
-      className="group relative bg-white border border-obsidian-100 hover:border-gold-300 transition-all duration-200 flex flex-col overflow-hidden"
-      style={vibeStyle ? { borderLeft: `3px solid ${vibeStyle.borderColor}` } : undefined}
+      className="neu-card-cream group relative p-3 flex flex-col hover:-translate-y-0.5"
+      style={vibeStyle ? { borderTop: `3px solid ${vibeStyle.borderColor}` } : undefined}
     >
-      {/* Image container */}
-      <div className="relative aspect-square bg-parchment overflow-hidden">
+      {/* Image container — recessed studio stage */}
+      <div className="neu-image-stage-cream aspect-square">
         {product.image_url ? (
           <Image
             src={product.image_url}
             alt={`${product.name} by ${brandName}`}
             fill
             priority={priority}
-            className="object-contain p-5 group-hover:scale-105 transition-transform duration-500"
+            className="object-contain p-5 drop-shadow-[0_10px_18px_rgba(30,22,16,0.18)] group-hover:scale-105 transition-transform duration-500"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <div className="w-16 h-16 rounded-full bg-obsidian-100 flex items-center justify-center">
-              <span className="font-serif text-2xl text-obsidian-400">
+            <div className="neu-btn-cream w-16 h-16 rounded-full flex items-center justify-center">
+              <span className="font-serif text-2xl text-[#3a2e22]">
                 {brandName.charAt(0) || '?'}
               </span>
             </div>
@@ -61,7 +61,7 @@ export default function ProductCard({ product, priority = false }: Props) {
         {/* Vibe gradient badge — top right */}
         {vibeStyle && (
           <span
-            className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full z-10 ring-1 ring-white/50"
+            className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full z-10 ring-2 ring-[#fdf7ef] shadow-sm"
             style={{ background: vibeStyle.css }}
             title={vibeStyle.name}
             aria-label={`Vibe: ${vibeStyle.name}`}
@@ -69,33 +69,33 @@ export default function ProductCard({ product, priority = false }: Props) {
         )}
 
         {/* Type badge */}
-        <span className="absolute bottom-2.5 left-2.5 bg-obsidian-900/80 backdrop-blur-sm text-cream text-[10px] tracking-widest uppercase px-2 py-0.5 z-10">
+        <span className="absolute bottom-2.5 left-2.5 rounded-lg bg-[#1e1610]/85 backdrop-blur-sm text-[#f5ede0] text-[10px] tracking-widest uppercase px-2.5 py-0.5 z-10">
           {getFragranceTypeLabel(product.fragrance_type)}
         </span>
 
         {/* Hover overlay — description only, no note pills */}
         {desc && (
-          <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-obsidian-950/92 backdrop-blur-sm p-4 z-20">
-            <p className="text-xs text-obsidian-200 leading-relaxed line-clamp-4">{desc}</p>
+          <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-[#141008]/92 backdrop-blur-sm p-4 z-20">
+            <p className="text-xs text-[#e0d0b8] leading-relaxed line-clamp-4">{desc}</p>
           </div>
         )}
       </div>
 
       {/* Info section */}
-      <div className="p-4 flex flex-col flex-1 min-h-0">
+      <div className="pt-3.5 px-1 pb-1 flex flex-col flex-1 min-h-0">
         {/* Brand name */}
-        <p className="text-[11px] tracking-widest uppercase text-gold-500 font-sans mb-1 truncate">
+        <p className="text-[11px] tracking-widest uppercase text-[#B8762A] font-sans mb-1 truncate">
           {brandName}
         </p>
 
         {/* Fragrance name */}
-        <h3 className="font-serif text-base font-light text-obsidian-900 leading-snug mb-3 flex-1 line-clamp-2">
+        <h3 className="font-serif text-base font-light text-[#1e1610] leading-snug mb-3 flex-1 line-clamp-2">
           {product.name}
         </h3>
 
         {/* Always-visible note pills */}
         {notePills.length > 0 && (
-          <div className="flex flex-wrap gap-1 mb-3">
+          <div className="flex flex-wrap gap-1.5 mb-3">
             {notePills.map(note => (
               <NotePill key={note} note={note} />
             ))}
@@ -103,12 +103,12 @@ export default function ProductCard({ product, priority = false }: Props) {
         )}
 
         {/* Price + store count */}
-        <div className="flex items-center justify-between pt-3 border-t border-obsidian-100">
-          <p className="text-sm font-medium text-obsidian-900">
+        <div className="flex items-center justify-between pt-3 border-t border-[#e0cdb5]/70">
+          <p className="text-sm font-medium text-[#1e1610]">
             {product.lowest_price ? `From ${formatPriceUSD(product.lowest_price)}` : '—'}
           </p>
           {(product.retailers_count ?? 0) > 0 && (
-            <span className="text-[10px] text-obsidian-400">
+            <span className="text-[10px] text-[#75624e]">
               {product.retailers_count} {product.retailers_count === 1 ? 'store' : 'stores'}
             </span>
           )}

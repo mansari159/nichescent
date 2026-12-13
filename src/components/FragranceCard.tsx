@@ -45,23 +45,22 @@ export default function FragranceCard({ fragrance, onExpand, priority = false }:
   return (
     <motion.div
       layoutId={`card-${fragrance.id}`}
-      className="flex flex-col overflow-hidden cursor-pointer group"
+      className="neu-card-dark flex flex-col p-3 gap-3 cursor-pointer group"
       style={{
-        backgroundColor: 'var(--dark-surface)',
-        borderLeft: `2px solid var(--tier-${fragrance.tier === 'niche_tier' ? 'niche' : fragrance.tier}, var(--dark-muted))`,
+        borderTop: `2px solid var(--tier-${fragrance.tier === 'niche_tier' ? 'niche' : fragrance.tier}, var(--dark-muted))`,
       }}
       onClick={() => onExpand?.(fragrance)}
-      whileHover={{ scale: 1.01 }}
+      whileHover={{ y: -2 }}
       transition={{ duration: 0.2 }}
     >
-      {/* Image area */}
-      <motion.div layoutId={`card-image-${fragrance.id}`} className="relative h-48 flex-shrink-0">
+      {/* Studio-lit image stage so bottle pops */}
+      <motion.div layoutId={`card-image-${fragrance.id}`} className="neu-image-stage-dark h-48 flex-shrink-0">
         {hasRealImage ? (
           <Image
             src={imgSrc}
             alt={fragrance.name}
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-contain p-3 drop-shadow-[0_10px_18px_rgba(14,11,8,0.28)] transition-transform duration-500 group-hover:scale-105"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             priority={priority}
             onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder.jpg'; }}
@@ -72,22 +71,22 @@ export default function FragranceCard({ fragrance, onExpand, priority = false }:
             style={{ backgroundColor: 'var(--dark-bg)' }}
           >
             <span
-              className="w-2 h-2 rounded-full"
+              className="w-2.5 h-2.5 rounded-full"
               style={{ backgroundColor: 'var(--amber)' }}
             />
           </div>
         )}
 
-        {/* Hover overlay on image only */}
+        {/* Subtle warm hover sheen */}
         <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-          style={{ backgroundColor: 'rgba(14,11,8,0.25)' }}
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+          style={{ background: 'radial-gradient(circle at 50% 50%, rgba(184,118,42,0.08), rgba(14,11,8,0.12))' }}
         />
 
         {/* Clone badge */}
         {fragrance.house_type === 'clone' && (
           <div
-            className="absolute top-2 right-2 font-mono text-[8px] tracking-widest uppercase px-2 py-1"
+            className="absolute top-2.5 right-2.5 rounded-lg font-mono text-[8px] tracking-widest uppercase px-2 py-1 shadow-sm"
             style={{ backgroundColor: '#5a7a8a', color: '#fff' }}
           >
             Clone
@@ -96,7 +95,7 @@ export default function FragranceCard({ fragrance, onExpand, priority = false }:
       </motion.div>
 
       {/* Text block — always visible */}
-      <div className="p-3 flex flex-col gap-1" style={{ backgroundColor: 'var(--dark-surface)' }}>
+      <div className="px-1 pb-1 flex flex-col gap-1">
         <p
           className="font-display text-sm leading-tight"
           style={{ color: 'var(--dark-heading)' }}
@@ -106,7 +105,7 @@ export default function FragranceCard({ fragrance, onExpand, priority = false }:
         {fragrance.house_name && (
           <p
             className="font-mono text-[9px] tracking-widest uppercase"
-            style={{ color: 'var(--dark-muted)' }}
+            style={{ color: '#9a8370' }}
           >
             {fragrance.house_name}
           </p>
@@ -115,7 +114,7 @@ export default function FragranceCard({ fragrance, onExpand, priority = false }:
         {fragrance.top_notes?.length > 0 && (
           <p
             className="font-mono text-[9px] mt-1"
-            style={{ color: 'var(--dark-muted)' }}
+            style={{ color: '#9a8370' }}
           >
             {fragrance.top_notes.slice(0, 3).join(' · ')}
           </p>

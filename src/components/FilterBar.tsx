@@ -53,9 +53,9 @@ export default function FilterBar({ navigatesToSearch = false }: Props) {
   const hasActive = Object.values(current).some(Boolean)
 
   return (
-    <div className="sticky top-16 z-20 bg-cream/95 backdrop-blur-sm border-b border-obsidian-100 py-3">
+    <div className="sticky top-16 z-20 bg-[#f5ede0]/95 backdrop-blur-md border-b border-[#e0cdb5]/70 py-3.5 shadow-neu-cream-sm">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide pb-0.5">
+        <div className="flex items-center gap-2.5 overflow-x-auto scrollbar-hide pb-1">
 
           <FilterSelect
             label={current.vibe ? VIBE_MAP[current.vibe]?.name ?? 'Vibe' : 'Vibe'}
@@ -115,10 +115,10 @@ function FilterSelect({ label, active, onChange, value, options }: {
       <select
         value={value}
         onChange={e => onChange(e.target.value)}
-        className={`appearance-none text-xs pl-3 pr-7 py-1.5 border cursor-pointer focus:outline-none focus:border-gold-400 transition-colors whitespace-nowrap ${
+        className={`appearance-none rounded-xl text-xs pl-3.5 pr-8 py-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A] transition-all duration-200 whitespace-nowrap ${
           active
-            ? 'bg-obsidian-900 text-cream border-obsidian-700'
-            : 'bg-white text-obsidian-700 border-obsidian-200 hover:border-obsidian-400'
+            ? 'neu-inset-cream font-medium text-[#1e1610]'
+            : 'neu-btn-cream text-[#3a2e22]'
         }`}
       >
         {options.map(o => (

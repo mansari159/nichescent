@@ -19,7 +19,12 @@ export default function TierPill({ tier, className = '' }: TierPillProps) {
   return (
     <span
       className={`tier-pill ${className}`}
-      style={{ color: cfg.color, borderLeft: `2px solid ${cfg.color}`, paddingLeft: '6px' }}
+      style={{
+        color: cfg.color,
+        borderLeft: `2px solid ${cfg.color}`,
+        paddingLeft: '8px',
+        backgroundColor: 'rgba(20, 16, 8, 0.25)',
+      }}
     >
       {cfg.label}
     </span>

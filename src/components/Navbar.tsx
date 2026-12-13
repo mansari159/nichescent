@@ -28,32 +28,35 @@ export default function Navbar() {
   return (
     <>
       <nav
-        className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'shadow-neu-dark' : ''}`}
         style={{
-          backgroundColor: scrolled ? 'rgba(14,11,8,0.97)' : '#141008',
+          backgroundColor: scrolled ? 'rgba(20,16,8,0.96)' : '#141008',
           borderBottom: `1px solid ${scrolled ? '#3a2a1a' : 'transparent'}`,
+          backdropFilter: scrolled ? 'blur(10px)' : undefined,
         }}
       >
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           {/* Logo */}
           <Link
             href="/"
-            className="font-display text-lg tracking-[0.22em] uppercase transition-colors duration-200"
+            className="font-display text-lg tracking-[0.22em] uppercase transition-colors duration-200 hover:text-[#f0d4a0]"
             style={{ color: '#f2e8d8' }}
           >
             RARETRACE
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-3">
             {NAV_LINKS.map(({ href, label }) => {
               const active = pathname === href || pathname.startsWith(href + '/');
               return (
                 <Link
                   key={href}
                   href={href}
-                  className="font-mono text-[10px] tracking-widest uppercase transition-colors duration-200"
-                  style={{ color: active ? '#B8762A' : '#8a7060' }}
+                  className={`font-mono text-[10px] tracking-widest uppercase px-3.5 py-1.5 rounded-xl transition-all duration-200 ${
+                    active ? 'neu-inset-dark' : 'hover:shadow-neu-dark-sm hover:bg-[#1e1812]'
+                  }`}
+                  style={{ color: active ? '#B8762A' : '#a89380' }}
                 >
                   {label}
                 </Link>
@@ -63,7 +66,7 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden flex flex-col gap-1.5 p-2"
+            className="md:hidden neu-btn-dark flex flex-col gap-1.5 p-2.5"
             onClick={() => setMenuOpen(v => !v)}
             aria-label="Menu"
           >

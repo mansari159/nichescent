@@ -23,8 +23,7 @@ function BuyButton({ fragrance }: { fragrance: Fragrance }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer nofollow"
-      className="font-mono text-[10px] tracking-widest uppercase px-5 py-2.5 transition-colors duration-200"
-      style={{ backgroundColor: '#B8762A', color: '#141008' }}
+      className="neu-btn-amber inline-block font-mono text-[10px] tracking-widest uppercase px-5 py-2.5"
     >
       Buy
     </a>
@@ -34,34 +33,34 @@ function BuyButton({ fragrance }: { fragrance: Fragrance }) {
 function FragranceHalf({ fragrance, label }: { fragrance: Fragrance; label: string }) {
   const img = fragrance.image_url || fragrance.image_path || '/placeholder.jpg';
   return (
-    <div className="flex flex-col" style={{ backgroundColor: '#fdf7ef' }}>
-      <div className="relative w-full" style={{ aspectRatio: '1/1' }}>
+    <div className="flex flex-col p-3" style={{ backgroundColor: '#f5ede0' }}>
+      <div className="neu-image-stage-cream w-full" style={{ aspectRatio: '1/1' }}>
         <Image
           src={img}
           alt={fragrance.name}
           fill
-          className="object-cover"
+          className="object-contain p-4 drop-shadow-[0_10px_18px_rgba(30,22,16,0.18)]"
           onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder.jpg'; }}
         />
         <div
-          className="absolute top-2 left-2 font-mono text-[8px] tracking-widest uppercase px-2 py-1"
+          className="absolute top-2.5 left-2.5 rounded-lg font-mono text-[8px] tracking-widest uppercase px-2.5 py-1 shadow-sm"
           style={{ backgroundColor: '#1e1610', color: '#e0d0b8' }}
         >
           {label}
         </div>
       </div>
-      <div className="p-5">
+      <div className="pt-4 px-2 pb-2">
         <TierPill tier={fragrance.tier} className="mb-2" />
         <Link href={`/fragrance/${fragrance.slug}`}>
-          <h3 className="font-display text-xl leading-tight mb-1" style={{ color: '#1e1610' }}>
+          <h3 className="font-display text-xl leading-tight mb-1 hover:text-[#B8762A] transition-colors" style={{ color: '#1e1610' }}>
             {fragrance.name}
           </h3>
         </Link>
-        <p className="font-mono text-[9px] tracking-widest uppercase mb-4" style={{ color: '#8a7560' }}>
+        <p className="font-mono text-[9px] tracking-widest uppercase mb-4" style={{ color: '#75624e' }}>
           {fragrance.house_name}
         </p>
         {fragrance.base_notes?.length > 0 && (
-          <p className="font-mono text-[9px] mb-4" style={{ color: '#8a7560' }}>
+          <p className="font-mono text-[9px] mb-4" style={{ color: '#75624e' }}>
             {fragrance.base_notes.slice(0, 3).join(' · ')}
           </p>
         )}
@@ -75,22 +74,21 @@ export default function CloneComparisonCard({ clone }: CloneComparisonCardProps)
   const original = clone.original;
 
   return (
-    <div style={{ border: '1px solid #e0cdb5' }}>
+    <div className="neu-card-cream overflow-hidden">
       {/* VS header */}
       <div
-        className="flex items-center justify-center gap-4 py-3 px-5"
-        style={{ backgroundColor: '#e0cdb5' }}
+        className="neu-inset-cream m-3 mb-0 flex items-center justify-center gap-4 py-3 px-5"
       >
-        <span className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#8a7560' }}>
+        <span className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#75624e' }}>
           {original?.house_name ?? '—'}
         </span>
         <span className="font-mono text-xs font-medium" style={{ color: '#1e1610' }}>VS</span>
-        <span className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#8a7560' }}>
+        <span className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#75624e' }}>
           {clone.house_name}
         </span>
         {clone.similarity_score && (
           <span
-            className="ml-auto font-mono text-[9px] tracking-widest uppercase px-2 py-1"
+            className="ml-auto rounded-lg font-mono text-[9px] tracking-widest uppercase px-2.5 py-1 shadow-sm"
             style={{ backgroundColor: '#5a7a8a', color: '#fff' }}
           >
             {Math.round(clone.similarity_score * 100)}% match

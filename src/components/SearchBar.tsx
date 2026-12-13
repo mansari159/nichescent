@@ -22,8 +22,7 @@ export default function SearchBar({ variant = 'dark', placeholder = 'Search frag
   const isDark = variant === 'dark';
   const borderColor = isDark ? '#3a2a1a' : '#e0cdb5';
   const textColor   = isDark ? '#e0d0b8' : '#3a2e22';
-  const bgColor     = isDark ? '#1e1812' : '#fdf7ef';
-  const mutedColor  = isDark ? '#8a7060' : '#8a7560';
+  const mutedColor  = isDark ? '#9a8370' : '#75624e';
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
@@ -67,27 +66,34 @@ export default function SearchBar({ variant = 'dark', placeholder = 'Search frag
           onChange={onChange}
           onFocus={() => results.length > 0 && setOpen(true)}
           placeholder={placeholder}
-          className="w-full font-mono text-[11px] tracking-wide px-4 py-3 outline-none"
-          style={{ backgroundColor: bgColor, border: `1px solid ${borderColor}`, color: textColor }}
+          className={`w-full font-mono text-[11px] tracking-wide px-5 py-3.5 outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#B8762A] ${
+            isDark
+              ? 'neu-inset-dark placeholder:text-[#7f6b58]'
+              : 'neu-inset-cream placeholder:text-[#8a7560]'
+          }`}
+          style={{ color: textColor }}
         />
         {loading && (
-          <div className="absolute right-3 top-1/2 -translate-y-1/2">
-            <div className="w-3 h-3 border border-[#B8762A] border-t-transparent rounded-full animate-spin" />
+          <div className="absolute right-4 top-1/2 -translate-y-1/2">
+            <div className="w-3.5 h-3.5 border border-[#B8762A] border-t-transparent rounded-full animate-spin" />
           </div>
         )}
       </form>
 
       {open && results.length > 0 && (
         <div
-          className="absolute top-full left-0 right-0 z-50 mt-0.5"
-          style={{ backgroundColor: bgColor, border: `1px solid ${borderColor}` }}
+          className={`absolute top-full left-0 right-0 z-50 mt-2 overflow-hidden ${
+            isDark ? 'neu-card-dark' : 'neu-card-cream'
+          }`}
         >
           {results.map(f => (
             <Link
               key={f.id}
               href={`/fragrance/${f.slug}`}
               onClick={() => { setOpen(false); setQuery(''); }}
-              className="flex items-center gap-3 px-4 py-3 transition-colors duration-150"
+              className={`flex items-center gap-3 px-4 py-3 transition-colors duration-150 ${
+                isDark ? 'hover:bg-[#251e16]' : 'hover:bg-[#fdf7ef]'
+              }`}
               style={{ borderBottom: `1px solid ${borderColor}` }}
             >
               <div className="flex-1 min-w-0">
@@ -95,7 +101,7 @@ export default function SearchBar({ variant = 'dark', placeholder = 'Search frag
                 <p className="font-mono text-[9px] tracking-widest uppercase" style={{ color: mutedColor }}>{f.house_name}</p>
               </div>
               {f.house_type === 'clone' && (
-                <span className="font-mono text-[8px] tracking-widest uppercase px-2 py-0.5"
+                <span className="font-mono text-[8px] tracking-widest uppercase px-2 py-0.5 rounded-md"
                   style={{ border: '1px solid #5a7a8a', color: '#5a7a8a' }}>
                   Clone
                 </span>
@@ -105,7 +111,7 @@ export default function SearchBar({ variant = 'dark', placeholder = 'Search frag
           <Link
             href={`/search?q=${encodeURIComponent(query)}`}
             onClick={() => setOpen(false)}
-            className="block px-4 py-3 font-mono text-[9px] tracking-widest uppercase text-center transition-colors"
+            className="block px-4 py-3 font-mono text-[9px] tracking-widest uppercase text-center transition-colors hover:opacity-80"
             style={{ color: '#B8762A' }}
           >
             See all results

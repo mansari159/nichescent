@@ -39,12 +39,12 @@ export default function NotesPyramid({ top, heart, base }: NotesPyramidProps) {
       <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-3" style={{ color: '#8a7060' }}>
         {label}
       </p>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2.5">
         {notes.map(n => (
           <span
             key={n}
-            className="font-mono text-[10px] tracking-wide px-3 py-1.5"
-            style={{ backgroundColor: '#1e1812', color: '#e0d0b8', border: '1px solid #3a2a1a' }}
+            className="neu-btn-dark font-mono text-[10px] tracking-wide px-3.5 py-1.5"
+            style={{ color: '#e0d0b8' }}
           >
             {n}
           </span>
