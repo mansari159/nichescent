@@ -212,10 +212,10 @@ export default async function CountriesPage() {
                           className="object-cover group-hover:scale-105 transition-transform duration-500"
                           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#141008]/85 via-[#141008]/20 to-transparent group-hover:from-[#141008]/90 transition-all duration-300" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#111a15]/85 via-[#111a15]/20 to-transparent group-hover:from-[#111a15]/90 transition-all duration-300" />
                         <div className="absolute bottom-4 left-4 right-4">
-                          <p className="font-serif text-lg text-[#f5ede0] font-light">{meta.name}</p>
-                          <p className="text-[10px] tracking-widest uppercase text-[#e0d0b8]/75 mt-0.5">
+                          <p className="font-serif text-lg text-[#eae6df] font-light">{meta.name}</p>
+                          <p className="text-[10px] tracking-widest uppercase text-[#dce3dc]/75 mt-0.5">
                             {country.count} {country.count === 1 ? 'brand' : 'brands'}
                           </p>
                         </div>

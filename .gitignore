@@ -27,3 +27,4 @@ yarn-error.log*
 
 # Local data files (large CSVs — imported to DB, not needed in repo)
 data/
+.env*

@@ -337,7 +337,7 @@ const NOTE_CATEGORY_MAP: Record<string, NoteCategory> = {
 
 export const NOTE_CATEGORY_STYLES: Record<NoteCategory, { bg: string; text: string; border: string }> = {
   floral:  { bg: '#fce8e8', text: '#8a3030', border: '#f0bcbc' },
-  wood:    { bg: '#f5ede0', text: '#6b3d18', border: '#e0c9a8' },
+  wood:    { bg: '#eae6df', text: '#6b3d18', border: '#e0c9a8' },
   spice:   { bg: '#fdf0d8', text: '#7a4800', border: '#f0d49a' },
   musk:    { bg: '#f0ede8', text: '#4a433c', border: '#d8d0c5' },
   citrus:  { bg: '#f0f7e8', text: '#3a5c18', border: '#c8e0a8' },

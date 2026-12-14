@@ -90,18 +90,18 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
       {/* Modal */}
       <div className="neu-card-cream relative w-full sm:w-[540px] max-h-[90vh] sm:max-h-[80vh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#e0cdb5]/70 shrink-0">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#d4cec3]/70 shrink-0">
           <div className="flex items-center gap-3">
-            <span className="text-[#1e1610] font-serif text-xl font-light">Filters</span>
+            <span className="text-[#141c17] font-serif text-xl font-light">Filters</span>
             {activeCount > 0 && (
-              <span className="rounded-lg text-[10px] tracking-widest uppercase bg-[#B8762A] text-[#0e0b08] px-2.5 py-0.5 font-medium">
+              <span className="rounded-lg text-[10px] tracking-widest uppercase bg-[#b5924c] text-[#0e0b08] px-2.5 py-0.5 font-medium">
                 {activeCount} active
               </span>
             )}
           </div>
           <button
             onClick={onClose}
-            className="neu-btn-cream w-8 h-8 flex items-center justify-center text-[#3a2e22]"
+            className="neu-btn-cream w-8 h-8 flex items-center justify-center text-[#2d332e]"
             aria-label="Close filters"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -114,7 +114,7 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
         <div className="overflow-y-auto flex-1 px-6 py-6 space-y-8">
           {/* Vibe */}
           <section>
-            <p className="text-[10px] tracking-widest uppercase text-[#75624e] mb-3">Scent Vibe</p>
+            <p className="text-[10px] tracking-widest uppercase text-[#6e756e] mb-3">Scent Vibe</p>
             <div className="grid grid-cols-2 gap-2.5">
               {vibes.map(vibe => {
                 const active = (local.vibes ?? []).includes(vibe.slug)
@@ -124,8 +124,8 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
                     onClick={() => toggle('vibes', vibe.slug)}
                     className={`text-left px-3.5 py-2.5 text-sm rounded-xl transition-all duration-150 ${
                       active
-                        ? 'neu-inset-cream text-[#1e1610] font-medium border-[#B8762A]/60'
-                        : 'neu-btn-cream text-[#3a2e22]'
+                        ? 'neu-inset-cream text-[#141c17] font-medium border-[#b5924c]/60'
+                        : 'neu-btn-cream text-[#2d332e]'
                     }`}
                   >
                     {vibe.name}
@@ -137,7 +137,7 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
 
           {/* Price Range */}
           <section>
-            <p className="text-[10px] tracking-widest uppercase text-[#75624e] mb-3">Price Range</p>
+            <p className="text-[10px] tracking-widest uppercase text-[#6e756e] mb-3">Price Range</p>
             <div className="flex gap-2.5">
               {PRICE_RANGES.map(p => {
                 const active = local.priceRange === p.value
@@ -147,8 +147,8 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
                     onClick={() => setLocal(prev => ({ ...prev, priceRange: active ? undefined : p.value as SearchFilters['priceRange'] }))}
                     className={`flex-1 py-3 text-center rounded-xl transition-all duration-150 ${
                       active
-                        ? 'neu-inset-cream text-[#1e1610] font-medium border-[#B8762A]/60'
-                        : 'neu-btn-cream text-[#3a2e22]'
+                        ? 'neu-inset-cream text-[#141c17] font-medium border-[#b5924c]/60'
+                        : 'neu-btn-cream text-[#2d332e]'
                     }`}
                   >
                     <span className="font-serif text-lg block">{p.label}</span>
@@ -161,7 +161,7 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
 
           {/* Fragrance Type */}
           <section>
-            <p className="text-[10px] tracking-widest uppercase text-[#75624e] mb-3">Fragrance Type</p>
+            <p className="text-[10px] tracking-widest uppercase text-[#6e756e] mb-3">Fragrance Type</p>
             <div className="grid grid-cols-2 gap-2.5">
               {FRAGRANCE_TYPES.map(type => {
                 const active = (local.types as string[] ?? []).includes(type.value)
@@ -171,8 +171,8 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
                     onClick={() => toggle('types', type.value)}
                     className={`text-left px-3.5 py-2 text-sm rounded-xl transition-all duration-150 ${
                       active
-                        ? 'neu-inset-cream text-[#1e1610] font-medium border-[#B8762A]/60'
-                        : 'neu-btn-cream text-[#3a2e22]'
+                        ? 'neu-inset-cream text-[#141c17] font-medium border-[#b5924c]/60'
+                        : 'neu-btn-cream text-[#2d332e]'
                     }`}
                   >
                     {type.label}
@@ -184,7 +184,7 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
 
           {/* Gender */}
           <section>
-            <p className="text-[10px] tracking-widest uppercase text-[#75624e] mb-3">Gender</p>
+            <p className="text-[10px] tracking-widest uppercase text-[#6e756e] mb-3">Gender</p>
             <div className="flex gap-2.5">
               {GENDERS.map(g => {
                 const active = (local.genders as string[] ?? []).includes(g.value)
@@ -194,8 +194,8 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
                     onClick={() => toggle('genders', g.value)}
                     className={`flex-1 py-2.5 text-sm rounded-xl transition-all duration-150 ${
                       active
-                        ? 'neu-inset-cream text-[#1e1610] font-medium border-[#B8762A]/60'
-                        : 'neu-btn-cream text-[#3a2e22]'
+                        ? 'neu-inset-cream text-[#141c17] font-medium border-[#b5924c]/60'
+                        : 'neu-btn-cream text-[#2d332e]'
                     }`}
                   >
                     {g.label}
@@ -207,10 +207,10 @@ export default function FilterModal({ isOpen, onClose, filters, onApply, availab
         </div>
 
         {/* Footer */}
-        <div className="flex gap-3 px-6 py-5 border-t border-[#e0cdb5]/70 shrink-0">
+        <div className="flex gap-3 px-6 py-5 border-t border-[#d4cec3]/70 shrink-0">
           <button
             onClick={handleClear}
-            className="neu-btn-cream flex-1 py-3 text-[#3a2e22] text-sm tracking-widest uppercase"
+            className="neu-btn-cream flex-1 py-3 text-[#2d332e] text-sm tracking-widest uppercase"
           >
             Clear All
           </button>

@@ -18,20 +18,20 @@ export default function EndState({ context = 'everything', category = 'fragrance
       <div className="neu-card-cream max-w-xl mx-auto text-center p-8 sm:p-10">
         {/* Check icon */}
         <div className="neu-inset-cream w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-5">
-          <svg className="w-5 h-5 text-[#B8762A]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 text-[#b5924c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
 
-        <p className="text-[10px] tracking-widest uppercase text-[#75624e] mb-3">
+        <p className="text-[10px] tracking-widest uppercase text-[#6e756e] mb-3">
           {count ? `You've seen all ${count} ${context}` : `You've seen ${context}`}
         </p>
 
-        <h3 className="font-serif text-3xl text-[#1e1610] font-light mb-4">
+        <h3 className="font-serif text-3xl text-[#141c17] font-light mb-4">
           More {category} coming soon
         </h3>
 
-        <p className="text-sm text-[#3a2e22] leading-relaxed mb-8 max-w-sm mx-auto">
+        <p className="text-sm text-[#2d332e] leading-relaxed mb-8 max-w-sm mx-auto">
           We add 50+ new brands and hundreds of fragrances every week. Be first to know when new discoveries arrive.
         </p>
 
@@ -40,18 +40,18 @@ export default function EndState({ context = 'everything', category = 'fragrance
         {/* Stats */}
         <div className="neu-inset-cream flex items-center justify-center gap-8 mt-8 py-5 px-4">
           <div className="text-center">
-            <p className="font-serif text-2xl text-[#1e1610]">{count ?? '—'}</p>
-            <p className="text-[10px] tracking-widest uppercase text-[#75624e]">Tracking now</p>
+            <p className="font-serif text-2xl text-[#141c17]">{count ?? '—'}</p>
+            <p className="text-[10px] tracking-widest uppercase text-[#6e756e]">Tracking now</p>
           </div>
-          <div className="w-px h-8 bg-[#e0cdb5]" />
+          <div className="w-px h-8 bg-[#d4cec3]" />
           <div className="text-center">
-            <p className="font-serif text-2xl text-[#1e1610]">Weekly</p>
-            <p className="text-[10px] tracking-widest uppercase text-[#75624e]">Next update</p>
+            <p className="font-serif text-2xl text-[#141c17]">Weekly</p>
+            <p className="text-[10px] tracking-widest uppercase text-[#6e756e]">Next update</p>
           </div>
-          <div className="w-px h-8 bg-[#e0cdb5]" />
+          <div className="w-px h-8 bg-[#d4cec3]" />
           <div className="text-center">
-            <p className="font-serif text-2xl text-[#1e1610]">50+</p>
-            <p className="text-[10px] tracking-widest uppercase text-[#75624e]">Brands added/wk</p>
+            <p className="font-serif text-2xl text-[#141c17]">50+</p>
+            <p className="text-[10px] tracking-widest uppercase text-[#6e756e]">Brands added/wk</p>
           </div>
         </div>
 
@@ -59,7 +59,7 @@ export default function EndState({ context = 'everything', category = 'fragrance
         <div className="flex items-center justify-center gap-4 mt-8">
           <button
             onClick={scrollToTop}
-            className="neu-btn-cream text-xs tracking-widest uppercase text-[#3a2e22] hover:text-[#1e1610] px-5 py-2.5"
+            className="neu-btn-cream text-xs tracking-widest uppercase text-[#2d332e] hover:text-[#141c17] px-5 py-2.5"
           >
             Back to top
           </button>

@@ -105,7 +105,7 @@ export default function FragranceCard({ fragrance, onExpand, priority = false }:
         {fragrance.house_name && (
           <p
             className="font-mono text-[9px] tracking-widest uppercase"
-            style={{ color: '#9a8370' }}
+            style={{ color: '#849689' }}
           >
             {fragrance.house_name}
           </p>
@@ -114,7 +114,7 @@ export default function FragranceCard({ fragrance, onExpand, priority = false }:
         {fragrance.top_notes?.length > 0 && (
           <p
             className="font-mono text-[9px] mt-1"
-            style={{ color: '#9a8370' }}
+            style={{ color: '#849689' }}
           >
             {fragrance.top_notes.slice(0, 3).join(' · ')}
           </p>

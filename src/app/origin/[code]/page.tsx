@@ -47,15 +47,15 @@ export default async function OriginPage({ params }: { params: { code: string } 
         fallbackImage="/placeholder.jpg"
       />
 
-      <div style={{ backgroundColor: '#f5ede0' }}>
+      <div style={{ backgroundColor: '#eae6df' }}>
         <div className="max-w-7xl mx-auto px-8 py-16">
           {/* Houses */}
           <div className="mb-16">
-            <p className="font-mono text-[10px] tracking-[0.25em] uppercase mb-6" style={{ color: '#B8762A' }}>Houses</p>
+            <p className="font-mono text-[10px] tracking-[0.25em] uppercase mb-6" style={{ color: '#b5924c' }}>Houses</p>
             <div className="flex flex-wrap gap-3">
               {houses.map(h => (
                 <Link key={h.id} href={`/house/${h.slug}`}
-                  className="neu-btn-cream font-mono text-[10px] tracking-wide uppercase px-4 py-2 text-[#3a2e22] hover:text-[#B8762A]">
+                  className="neu-btn-cream font-mono text-[10px] tracking-wide uppercase px-4 py-2 text-[#2d332e] hover:text-[#b5924c]">
                   {h.name}
                 </Link>
               ))}
@@ -63,7 +63,7 @@ export default async function OriginPage({ params }: { params: { code: string } 
           </div>
 
           {/* Fragrances */}
-          <p className="font-mono text-[10px] tracking-[0.25em] uppercase mb-8" style={{ color: '#B8762A' }}>
+          <p className="font-mono text-[10px] tracking-[0.25em] uppercase mb-8" style={{ color: '#b5924c' }}>
             Fragrances ({fragrances?.length ?? 0})
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">

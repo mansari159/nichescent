@@ -1,53 +1,53 @@
 /* ── Google Fonts ─────────────────────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,400;1,300&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap');
 
 /* ── CSS design tokens ────────────────────────────────────────────────────── */
 :root {
-  /* Dark zone */
-  --dark-bg:        #141008;
-  --dark-surface:   #1e1812;
-  --dark-border:    #3a2a1a;
-  --dark-text:      #e0d0b8;
-  --dark-muted:     #8a7060;
-  --dark-heading:   #f2e8d8;
+  /* Dark zone — Forest Sage */
+  --dark-bg:        #111a15;
+  --dark-surface:   #18241d;
+  --dark-border:    #293b30;
+  --dark-text:      #dce3dc;
+  --dark-muted:     #849689;
+  --dark-heading:   #f0f4ef;
 
-  /* Cream zone */
-  --cream-bg:       #f5ede0;
-  --cream-surface:  #fdf7ef;
-  --cream-border:   #e0cdb5;
-  --cream-text:     #3a2e22;
-  --cream-muted:    #8a7560;
-  --cream-heading:  #1e1610;
+  /* Light zone — Travertine Stone */
+  --cream-bg:       #eae6df;
+  --cream-surface:  #f4f1eb;
+  --cream-border:   #d4cec3;
+  --cream-text:     #2d332e;
+  --cream-muted:    #6e756e;
+  --cream-heading:  #141c17;
 
-  /* Amber accent */
-  --amber:          #B8762A;
-  --amber-hover:    #9a611f;
-  --amber-light:    #f0d4a0;
+  /* Burnished Brass accent */
+  --amber:          #b5924c;
+  --amber-hover:    #96773a;
+  --amber-light:    #e5d09c;
 
   /* Tier colors */
-  --tier-budget:    #5a8a5a;
-  --tier-mid:       #7a6a3a;
-  --tier-niche:     #8a5a2a;
-  --tier-luxury:    #6a4a7a;
-  --tier-clone:     #5a7a8a;
-  --tier-designer:  #666666;
+  --tier-budget:    #4f8562;
+  --tier-mid:       #7c7747;
+  --tier-niche:     #b5924c;
+  --tier-luxury:    #6c5b7b;
+  --tier-clone:     #4c7b85;
+  --tier-designer:  #666b68;
 
   /* Fonts */
-  --font-display: 'Playfair Display', Georgia, serif;
+  --font-display: 'Syne', system-ui, sans-serif;
   --font-mono:    'DM Mono', 'Courier New', monospace;
-  --font-body:    'Josefin Sans', system-ui, sans-serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
 
-  /* Neumorphic shadows — Dark Espresso */
-  --neu-dark-raised:    -6px -6px 14px rgba(56, 44, 32, 0.52), 6px 6px 14px rgba(5, 3, 2, 0.88);
-  --neu-dark-raised-sm: -3px -3px 8px rgba(56, 44, 32, 0.45), 3px 3px 8px rgba(5, 3, 2, 0.85);
-  --neu-dark-inset:     inset 4px 4px 10px rgba(5, 3, 2, 0.85), inset -4px -4px 10px rgba(56, 44, 32, 0.42);
+  /* Neumorphic shadows — Forest Sage (Dark) */
+  --neu-dark-raised:    -6px -6px 14px rgba(42, 62, 50, 0.5), 6px 6px 14px rgba(5, 10, 7, 0.88);
+  --neu-dark-raised-sm: -3px -3px 8px rgba(42, 62, 50, 0.44), 3px 3px 8px rgba(5, 10, 7, 0.85);
+  --neu-dark-inset:     inset 4px 4px 10px rgba(5, 10, 7, 0.86), inset -4px -4px 10px rgba(42, 62, 50, 0.42);
 
-  /* Neumorphic shadows — Warm Cream */
-  --neu-cream-raised:    -6px -6px 14px rgba(255, 255, 255, 0.88), 6px 6px 14px rgba(196, 178, 152, 0.72);
-  --neu-cream-raised-sm: -3px -3px 8px rgba(255, 255, 255, 0.85), 3px 3px 8px rgba(196, 178, 152, 0.65);
-  --neu-cream-inset:     inset 4px 4px 9px rgba(196, 178, 152, 0.72), inset -4px -4px 9px rgba(255, 255, 255, 0.88);
+  /* Neumorphic shadows — Travertine Stone (Light) */
+  --neu-cream-raised:    -6px -6px 14px rgba(255, 255, 255, 0.86), 6px 6px 14px rgba(182, 174, 160, 0.72);
+  --neu-cream-raised-sm: -3px -3px 8px rgba(255, 255, 255, 0.84), 3px 3px 8px rgba(182, 174, 160, 0.65);
+  --neu-cream-inset:     inset 4px 4px 9px rgba(182, 174, 160, 0.72), inset -4px -4px 9px rgba(255, 255, 255, 0.88);
 }
 
 @tailwind base;
@@ -128,20 +128,20 @@
 @layer components {
   /* Dark-zone CTA */
   .btn-dark {
-    @apply inline-block rounded-xl bg-[#B8762A] text-[#0e0b08] font-mono text-[10px] tracking-widest uppercase
-           px-8 py-3.5 transition-all duration-200 hover:bg-[#c98432]
-           border border-[#d69545]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f0d4a0];
-    box-shadow: 0 6px 16px rgba(184, 118, 42, 0.28), -2px -2px 6px rgba(240, 212, 160, 0.16);
+    @apply inline-block rounded-xl bg-[#b5924c] text-[#111a15] font-mono text-[10px] tracking-widest uppercase
+           px-8 py-3.5 transition-all duration-200 hover:bg-[#c6a35c]
+           border border-[#e5d09c]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5d09c];
+    box-shadow: 0 6px 16px rgba(181, 146, 76, 0.28), -2px -2px 6px rgba(229, 208, 156, 0.16);
   }
   .btn-dark:active {
-    box-shadow: inset 3px 3px 8px rgba(90, 52, 12, 0.6);
+    box-shadow: inset 3px 3px 8px rgba(66, 51, 22, 0.6);
   }
 
   /* Cream-zone CTA */
   .btn-cream {
-    @apply inline-block rounded-xl bg-[#1e1610] text-[#f5ede0] font-mono text-[10px] tracking-widest uppercase
-           px-8 py-3.5 transition-all duration-200 hover:bg-[#3a2e22]
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A];
+    @apply inline-block rounded-xl bg-[#141c17] text-[#eae6df] font-mono text-[10px] tracking-widest uppercase
+           px-8 py-3.5 transition-all duration-200 hover:bg-[#24332a]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5924c];
     box-shadow: var(--neu-cream-raised-sm);
   }
   .btn-cream:active {
@@ -150,9 +150,9 @@
 
   /* Ghost button */
   .btn-ghost {
-    @apply inline-block rounded-xl border border-[#3a2a1a] text-[#9a8370] font-mono text-[10px] tracking-widest
-           uppercase px-6 py-2.5 transition-all duration-200 hover:border-[#B8762A] hover:text-[#B8762A]
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A];
+    @apply inline-block rounded-xl border border-[#293b30] text-[#849689] font-mono text-[10px] tracking-widest
+           uppercase px-6 py-2.5 transition-all duration-200 hover:border-[#b5924c] hover:text-[#b5924c]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5924c];
     box-shadow: var(--neu-dark-raised-sm);
   }
   .btn-ghost:active {
@@ -166,34 +166,34 @@
 
   /* ── Dual-theme Neumorphic Surfaces ─────────────────────────────────────── */
   .neu-card-dark {
-    @apply rounded-2xl bg-[#1e1812] border border-[#2f251b] transition-all duration-300;
+    @apply rounded-2xl bg-[#18241d] border border-[#25362c] transition-all duration-300;
     box-shadow: var(--neu-dark-raised);
   }
   .neu-card-dark:hover {
-    border-color: rgba(184, 118, 42, 0.45);
+    border-color: rgba(181, 146, 76, 0.45);
   }
 
   .neu-card-cream {
-    @apply rounded-2xl bg-[#f5ede0] border border-[#fffaf2]/70 transition-all duration-300;
+    @apply rounded-2xl bg-[#eae6df] border border-[#fffdf9]/70 transition-all duration-300;
     box-shadow: var(--neu-cream-raised);
   }
   .neu-card-cream:hover {
-    border-color: rgba(184, 118, 42, 0.45);
+    border-color: rgba(181, 146, 76, 0.45);
   }
 
   .neu-inset-dark {
-    @apply rounded-xl bg-[#16110c] border border-[#2a2017];
+    @apply rounded-xl bg-[#101813] border border-[#223228];
     box-shadow: var(--neu-dark-inset);
   }
 
   .neu-inset-cream {
-    @apply rounded-xl bg-[#efe5d5] border border-[#fffaf2]/50;
+    @apply rounded-xl bg-[#e2ddd4] border border-[#fffdf9]/50;
     box-shadow: var(--neu-cream-inset);
   }
 
   .neu-btn-dark {
-    @apply rounded-xl bg-[#1e1812] border border-[#3a2a1a] transition-all duration-200
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A];
+    @apply rounded-xl bg-[#18241d] border border-[#293b30] transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5924c];
     box-shadow: var(--neu-dark-raised-sm);
   }
   .neu-btn-dark:active {
@@ -201,8 +201,8 @@
   }
 
   .neu-btn-cream {
-    @apply rounded-xl bg-[#f5ede0] border border-[#fffaf2]/70 transition-all duration-200
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A];
+    @apply rounded-xl bg-[#eae6df] border border-[#fffdf9]/70 transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5924c];
     box-shadow: var(--neu-cream-raised-sm);
   }
   .neu-btn-cream:active {
@@ -210,24 +210,24 @@
   }
 
   .neu-btn-amber {
-    @apply rounded-xl bg-[#B8762A] text-[#0e0b08] border border-[#d69545]/40 transition-all duration-200
-           hover:bg-[#c98432] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f0d4a0];
-    box-shadow: 0 6px 16px rgba(184, 118, 42, 0.28), -2px -2px 6px rgba(240, 212, 160, 0.16);
+    @apply rounded-xl bg-[#b5924c] text-[#111a15] border border-[#e5d09c]/40 transition-all duration-200
+           hover:bg-[#c6a35c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e5d09c];
+    box-shadow: 0 6px 16px rgba(181, 146, 76, 0.28), -2px -2px 6px rgba(229, 208, 156, 0.16);
   }
   .neu-btn-amber:active {
-    box-shadow: inset 3px 3px 8px rgba(90, 52, 12, 0.6);
+    box-shadow: inset 3px 3px 8px rgba(66, 51, 22, 0.6);
   }
 
   /* Studio-lit image stages so fragrance bottles pop on both dark & cream */
   .neu-image-stage-dark {
-    @apply relative rounded-xl overflow-hidden border border-[#B8762A]/25;
-    background: radial-gradient(circle at 50% 45%, #fdf7ef 0%, #efe3d0 62%, #d8c5aa 100%);
-    box-shadow: inset 0 2px 10px rgba(14, 11, 8, 0.28);
+    @apply relative rounded-xl overflow-hidden border border-[#b5924c]/25;
+    background: radial-gradient(circle at 50% 45%, #faf8f4 0%, #ebe6dc 62%, #d5cfc3 100%);
+    box-shadow: inset 0 2px 10px rgba(17, 26, 21, 0.28);
   }
 
   .neu-image-stage-cream {
-    @apply relative rounded-xl overflow-hidden border border-[#fffaf2]/80;
-    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #fdf7ef 65%, #efe3d0 100%);
+    @apply relative rounded-xl overflow-hidden border border-[#fffdf9]/80;
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f4f1eb 65%, #e5e0d6 100%);
     box-shadow: var(--neu-cream-inset);
   }
 }

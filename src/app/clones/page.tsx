@@ -23,16 +23,16 @@ export default async function ClonesPage() {
     .order('similarity_score', { ascending: false });
 
   return (
-    <div style={{ backgroundColor: '#f5ede0', minHeight: '100vh', paddingTop: '4rem' }}>
+    <div style={{ backgroundColor: '#eae6df', minHeight: '100vh', paddingTop: '4rem' }}>
       {/* Hero */}
-      <div className="py-16 px-8 max-w-7xl mx-auto" style={{ borderBottom: '1px solid #e0cdb5' }}>
-        <p className="font-mono text-[10px] tracking-[0.3em] uppercase mb-4" style={{ color: '#B8762A' }}>
+      <div className="py-16 px-8 max-w-7xl mx-auto" style={{ borderBottom: '1px solid #d4cec3' }}>
+        <p className="font-mono text-[10px] tracking-[0.3em] uppercase mb-4" style={{ color: '#b5924c' }}>
           Clone Finder
         </p>
-        <h1 className="font-display text-5xl md:text-7xl font-light" style={{ color: '#1e1610' }}>
+        <h1 className="font-display text-5xl md:text-7xl font-light" style={{ color: '#141c17' }}>
           Smart alternatives
         </h1>
-        <p className="font-body text-lg mt-4 max-w-lg" style={{ color: '#8a7560' }}>
+        <p className="font-body text-lg mt-4 max-w-lg" style={{ color: '#6e756e' }}>
           Inspired-by fragrances ranked by similarity. Same DNA, fraction of the price.
         </p>
       </div>
@@ -40,7 +40,7 @@ export default async function ClonesPage() {
       {/* Clone pairs */}
       <div className="px-8 py-16 max-w-5xl mx-auto">
         {(clones ?? []).length === 0 ? (
-          <p className="font-mono text-[11px] tracking-widest uppercase text-center py-24" style={{ color: '#8a7560' }}>
+          <p className="font-mono text-[11px] tracking-widest uppercase text-center py-24" style={{ color: '#6e756e' }}>
             Clone comparisons coming soon.
           </p>
         ) : (

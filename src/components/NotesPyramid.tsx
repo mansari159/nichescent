@@ -36,7 +36,7 @@ export default function NotesPyramid({ top, heart, base }: NotesPyramidProps) {
 
   const Tier = ({ notes, label, width }: { notes: string[]; label: string; width: string }) => (
     <div className="mb-8 last:mb-0">
-      <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-3" style={{ color: '#8a7060' }}>
+      <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-3" style={{ color: '#849689' }}>
         {label}
       </p>
       <div className="flex flex-wrap gap-2.5">
@@ -44,7 +44,7 @@ export default function NotesPyramid({ top, heart, base }: NotesPyramidProps) {
           <span
             key={n}
             className="neu-btn-dark font-mono text-[10px] tracking-wide px-3.5 py-1.5"
-            style={{ color: '#e0d0b8' }}
+            style={{ color: '#dce3dc' }}
           >
             {n}
           </span>
@@ -60,23 +60,23 @@ export default function NotesPyramid({ top, heart, base }: NotesPyramidProps) {
         ref={ref}
         viewBox="0 0 300 160"
         className="w-full max-w-xs mx-auto mb-8 block"
-        style={{ color: '#3a2a1a' }}
+        style={{ color: '#293b30' }}
       >
         {/* Base triangle */}
         <path
           d="M150 10 L290 145 L10 145 Z"
           fill="none"
-          stroke="#3a2a1a"
+          stroke="#293b30"
           strokeWidth="1"
           data-draw
         />
         {/* Divider lines */}
-        <path d="M90 85 L210 85" fill="none" stroke="#3a2a1a" strokeWidth="0.8" data-draw />
-        <path d="M55 120 L245 120" fill="none" stroke="#3a2a1a" strokeWidth="0.8" data-draw />
+        <path d="M90 85 L210 85" fill="none" stroke="#293b30" strokeWidth="0.8" data-draw />
+        <path d="M55 120 L245 120" fill="none" stroke="#293b30" strokeWidth="0.8" data-draw />
         {/* Labels */}
-        <text x="150" y="52" textAnchor="middle" style={{ font: '7px DM Mono, monospace', fill: '#8a7060', letterSpacing: '0.15em', textTransform: 'uppercase' }}>TOP</text>
-        <text x="150" y="102" textAnchor="middle" style={{ font: '7px DM Mono, monospace', fill: '#8a7060', letterSpacing: '0.15em', textTransform: 'uppercase' }}>HEART</text>
-        <text x="150" y="137" textAnchor="middle" style={{ font: '7px DM Mono, monospace', fill: '#8a7060', letterSpacing: '0.15em', textTransform: 'uppercase' }}>BASE</text>
+        <text x="150" y="52" textAnchor="middle" style={{ font: '7px DM Mono, monospace', fill: '#849689', letterSpacing: '0.15em', textTransform: 'uppercase' }}>TOP</text>
+        <text x="150" y="102" textAnchor="middle" style={{ font: '7px DM Mono, monospace', fill: '#849689', letterSpacing: '0.15em', textTransform: 'uppercase' }}>HEART</text>
+        <text x="150" y="137" textAnchor="middle" style={{ font: '7px DM Mono, monospace', fill: '#849689', letterSpacing: '0.15em', textTransform: 'uppercase' }}>BASE</text>
       </svg>
 
       {/* Note lists */}

@@ -75,13 +75,13 @@ export default async function BrandsPage() {
                       {logoUrl ? (
                         <BrandLogoImage src={logoUrl} name={brand.name} size={40} />
                       ) : (
-                        <span className="font-serif text-xl text-[#75624e]">{brand.name.charAt(0)}</span>
+                        <span className="font-serif text-xl text-[#6e756e]">{brand.name.charAt(0)}</span>
                       )}
                     </div>
-                    <p className="font-serif text-sm text-[#1e1610] group-hover:text-[#B8762A] transition-colors leading-snug">
+                    <p className="font-serif text-sm text-[#141c17] group-hover:text-[#b5924c] transition-colors leading-snug">
                       {brand.name}
                     </p>
-                    <p className="text-[10px] text-[#75624e] mt-1">
+                    <p className="text-[10px] text-[#6e756e] mt-1">
                       {brand.country ? `${getCountryFlag(brand.country)} ` : ''}
                       {brand.products_count ?? 0} items
                     </p>
@@ -98,7 +98,7 @@ export default async function BrandsPage() {
             <a
               key={l}
               href={`#letter-${l}`}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-xs text-[#3a2e22] hover:text-[#1e1610] hover:shadow-neu-cream-sm transition-all"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-xs text-[#2d332e] hover:text-[#141c17] hover:shadow-neu-cream-sm transition-all"
             >
               {l}
             </a>
@@ -108,7 +108,7 @@ export default async function BrandsPage() {
         {/* ── Alphabetical sections ─────────────────────────────────────── */}
         {letters.map(letter => (
           <section key={letter} id={`letter-${letter}`} className="mb-12">
-            <h3 className="font-serif text-4xl text-[#8a7560] font-light mb-4">{letter}</h3>
+            <h3 className="font-serif text-4xl text-[#6e756e] font-light mb-4">{letter}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {alphabetical[letter].map(brand => {
                 const logoUrl = getBrandLogoUrl(brand)
@@ -124,15 +124,15 @@ export default async function BrandsPage() {
                         {logoUrl ? (
                           <BrandLogoImage src={logoUrl} name={brand.name} size={28} />
                         ) : (
-                          <span className="font-serif text-sm text-[#75624e]">{brand.name.charAt(0)}</span>
+                          <span className="font-serif text-sm text-[#6e756e]">{brand.name.charAt(0)}</span>
                         )}
                       </div>
 
                       <div>
-                        <p className="text-sm text-[#1e1610] group-hover:text-[#B8762A] transition-colors font-medium leading-snug">
+                        <p className="text-sm text-[#141c17] group-hover:text-[#b5924c] transition-colors font-medium leading-snug">
                           {brand.name}
                         </p>
-                        <p className="text-[10px] text-[#75624e] mt-0.5">
+                        <p className="text-[10px] text-[#6e756e] mt-0.5">
                           {brand.country
                             ? `${getCountryFlag(brand.country)} ${getCountryName(brand.country)} · `
                             : ''}
@@ -140,7 +140,7 @@ export default async function BrandsPage() {
                         </p>
                       </div>
                     </div>
-                    <span className="text-[10px] text-[#8a7560] group-hover:text-[#B8762A] transition-colors tracking-widest uppercase shrink-0 ml-2">
+                    <span className="text-[10px] text-[#6e756e] group-hover:text-[#b5924c] transition-colors tracking-widest uppercase shrink-0 ml-2">
                       View →
                     </span>
                   </Link>

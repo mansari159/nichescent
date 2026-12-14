@@ -35,15 +35,15 @@ export default async function NotePage({ params }: { params: { slug: string } })
   // Zero results: show message — not an error
 
   return (
-    <div style={{ backgroundColor: '#f5ede0', minHeight: '100vh', paddingTop: '4rem' }}>
+    <div style={{ backgroundColor: '#eae6df', minHeight: '100vh', paddingTop: '4rem' }}>
       <div className="max-w-7xl mx-auto px-8 py-12">
-        <p className="font-mono text-[10px] tracking-[0.3em] uppercase mb-4" style={{ color: '#B8762A' }}>Note</p>
-        <h1 className="font-display text-5xl font-light mb-2" style={{ color: '#1e1610' }}>{noteTerm}</h1>
-        <p className="font-mono text-[9px] tracking-widest uppercase mb-12" style={{ color: '#8a7560' }}>
+        <p className="font-mono text-[10px] tracking-[0.3em] uppercase mb-4" style={{ color: '#b5924c' }}>Note</p>
+        <h1 className="font-display text-5xl font-light mb-2" style={{ color: '#141c17' }}>{noteTerm}</h1>
+        <p className="font-mono text-[9px] tracking-widest uppercase mb-12" style={{ color: '#6e756e' }}>
           {fragrances.length} fragrance{fragrances.length !== 1 ? 's' : ''}
         </p>
         {fragrances.length === 0 ? (
-          <p className="font-mono text-[11px] tracking-widest uppercase text-center py-24" style={{ color: '#8a7560' }}>
+          <p className="font-mono text-[11px] tracking-widest uppercase text-center py-24" style={{ color: '#6e756e' }}>
             No fragrances found with this note.
           </p>
         ) : (

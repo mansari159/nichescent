@@ -31,7 +31,7 @@ export default function PriceTable({ prices, productId, productSlug }: Props) {
 
   if (!prices.length) {
     return (
-      <div className="neu-inset-cream p-6 text-center text-[#75624e]">
+      <div className="neu-inset-cream p-6 text-center text-[#6e756e]">
         No prices available yet. Check back soon.
       </div>
     )
@@ -41,39 +41,39 @@ export default function PriceTable({ prices, productId, productSlug }: Props) {
     <div>
       {/* Currency toggle */}
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-[#1e1610]">Price Comparison</h2>
+        <h2 className="text-lg font-semibold text-[#141c17]">Price Comparison</h2>
         <div className="neu-inset-cream flex text-xs p-1 gap-1">
           <button
             onClick={() => setCurrency('USD')}
-            className={`px-3 py-1 rounded-lg transition-all ${currency === 'USD' ? 'neu-btn-amber font-medium' : 'text-[#3a2e22] hover:text-[#1e1610]'}`}>
+            className={`px-3 py-1 rounded-lg transition-all ${currency === 'USD' ? 'neu-btn-amber font-medium' : 'text-[#2d332e] hover:text-[#141c17]'}`}>
             USD
           </button>
           <button
             onClick={() => setCurrency('original')}
-            className={`px-3 py-1 rounded-lg transition-all ${currency === 'original' ? 'neu-btn-amber font-medium' : 'text-[#3a2e22] hover:text-[#1e1610]'}`}>
+            className={`px-3 py-1 rounded-lg transition-all ${currency === 'original' ? 'neu-btn-amber font-medium' : 'text-[#2d332e] hover:text-[#141c17]'}`}>
             Local
           </button>
         </div>
       </div>
 
       {/* Price rows */}
-      <div className="neu-card-cream divide-y divide-[#e0cdb5]/60 overflow-hidden">
+      <div className="neu-card-cream divide-y divide-[#d4cec3]/60 overflow-hidden">
         {sorted.map((price, index) => (
           <div key={price.id}
-            className={`flex items-center justify-between px-4 py-3.5 ${index === 0 ? 'bg-[#fdf7ef]' : 'hover:bg-[#fdf7ef]/60'} transition-colors`}>
+            className={`flex items-center justify-between px-4 py-3.5 ${index === 0 ? 'bg-[#f4f1eb]' : 'hover:bg-[#f4f1eb]/60'} transition-colors`}>
 
             <div className="flex items-center gap-3 min-w-0">
               {/* Best deal badge */}
               {index === 0 && (
-                <span className="text-xs bg-[#B8762A]/15 text-[#9a611f] border border-[#B8762A]/30 font-medium px-2.5 py-0.5 rounded-full shrink-0">
+                <span className="text-xs bg-[#b5924c]/15 text-[#96773a] border border-[#b5924c]/30 font-medium px-2.5 py-0.5 rounded-full shrink-0">
                   Best deal
                 </span>
               )}
               <div className="min-w-0">
-                <p className="font-medium text-[#1e1610] text-sm truncate">
+                <p className="font-medium text-[#141c17] text-sm truncate">
                   {price.retailer?.name ?? 'Retailer'}
                 </p>
-                <p className="text-xs text-[#75624e]">
+                <p className="text-xs text-[#6e756e]">
                   Updated {timeAgo(price.last_updated)}
                   {!price.in_stock && <span className="ml-2 text-red-600">· Out of stock</span>}
                 </p>
@@ -82,13 +82,13 @@ export default function PriceTable({ prices, productId, productSlug }: Props) {
 
             <div className="flex items-center gap-4 shrink-0">
               <div className="text-right">
-                <p className="font-bold text-[#1e1610]">
+                <p className="font-bold text-[#141c17]">
                   {currency === 'USD'
                     ? formatPriceUSD(price.price_usd)
                     : formatPrice(price.price, price.currency)}
                 </p>
                 {currency === 'USD' && price.currency !== 'USD' && (
-                  <p className="text-xs text-[#75624e]">
+                  <p className="text-xs text-[#6e756e]">
                     {formatPrice(price.price, price.currency)}
                   </p>
                 )}
@@ -100,8 +100,8 @@ export default function PriceTable({ prices, productId, productSlug }: Props) {
                   price.in_stock
                     ? index === 0
                       ? 'neu-btn-amber'
-                      : 'neu-btn-cream text-[#1e1610]'
-                    : 'rounded-xl bg-[#e0cdb5]/40 text-[#8a7560] cursor-not-allowed'
+                      : 'neu-btn-cream text-[#141c17]'
+                    : 'rounded-xl bg-[#d4cec3]/40 text-[#6e756e] cursor-not-allowed'
                 }`}>
                 {price.in_stock ? 'Buy Now →' : 'Out of Stock'}
               </button>
@@ -110,9 +110,9 @@ export default function PriceTable({ prices, productId, productSlug }: Props) {
         ))}
       </div>
 
-      <p className="text-xs text-[#75624e] mt-2.5">
+      <p className="text-xs text-[#6e756e] mt-2.5">
         * We may earn a commission on purchases.{' '}
-        <a href="/affiliate-disclosure" className="underline hover:text-[#1e1610]">Learn more</a>
+        <a href="/affiliate-disclosure" className="underline hover:text-[#141c17]">Learn more</a>
       </p>
     </div>
   )

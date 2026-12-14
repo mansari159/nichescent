@@ -40,7 +40,7 @@ export default function ProductCard({ product, priority = false }: Props) {
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <div className="neu-btn-cream w-16 h-16 rounded-full flex items-center justify-center">
-              <span className="font-serif text-2xl text-[#3a2e22]">
+              <span className="font-serif text-2xl text-[#2d332e]">
                 {brandName.charAt(0) || '?'}
               </span>
             </div>
@@ -61,7 +61,7 @@ export default function ProductCard({ product, priority = false }: Props) {
         {/* Vibe gradient badge — top right */}
         {vibeStyle && (
           <span
-            className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full z-10 ring-2 ring-[#fdf7ef] shadow-sm"
+            className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full z-10 ring-2 ring-[#f4f1eb] shadow-sm"
             style={{ background: vibeStyle.css }}
             title={vibeStyle.name}
             aria-label={`Vibe: ${vibeStyle.name}`}
@@ -69,14 +69,14 @@ export default function ProductCard({ product, priority = false }: Props) {
         )}
 
         {/* Type badge */}
-        <span className="absolute bottom-2.5 left-2.5 rounded-lg bg-[#1e1610]/85 backdrop-blur-sm text-[#f5ede0] text-[10px] tracking-widest uppercase px-2.5 py-0.5 z-10">
+        <span className="absolute bottom-2.5 left-2.5 rounded-lg bg-[#141c17]/85 backdrop-blur-sm text-[#eae6df] text-[10px] tracking-widest uppercase px-2.5 py-0.5 z-10">
           {getFragranceTypeLabel(product.fragrance_type)}
         </span>
 
         {/* Hover overlay — description only, no note pills */}
         {desc && (
-          <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-[#141008]/92 backdrop-blur-sm p-4 z-20">
-            <p className="text-xs text-[#e0d0b8] leading-relaxed line-clamp-4">{desc}</p>
+          <div className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out bg-[#111a15]/92 backdrop-blur-sm p-4 z-20">
+            <p className="text-xs text-[#dce3dc] leading-relaxed line-clamp-4">{desc}</p>
           </div>
         )}
       </div>
@@ -84,12 +84,12 @@ export default function ProductCard({ product, priority = false }: Props) {
       {/* Info section */}
       <div className="pt-3.5 px-1 pb-1 flex flex-col flex-1 min-h-0">
         {/* Brand name */}
-        <p className="text-[11px] tracking-widest uppercase text-[#B8762A] font-sans mb-1 truncate">
+        <p className="text-[11px] tracking-widest uppercase text-[#b5924c] font-sans mb-1 truncate">
           {brandName}
         </p>
 
         {/* Fragrance name */}
-        <h3 className="font-serif text-base font-light text-[#1e1610] leading-snug mb-3 flex-1 line-clamp-2">
+        <h3 className="font-serif text-base font-light text-[#141c17] leading-snug mb-3 flex-1 line-clamp-2">
           {product.name}
         </h3>
 
@@ -103,12 +103,12 @@ export default function ProductCard({ product, priority = false }: Props) {
         )}
 
         {/* Price + store count */}
-        <div className="flex items-center justify-between pt-3 border-t border-[#e0cdb5]/70">
-          <p className="text-sm font-medium text-[#1e1610]">
+        <div className="flex items-center justify-between pt-3 border-t border-[#d4cec3]/70">
+          <p className="text-sm font-medium text-[#141c17]">
             {product.lowest_price ? `From ${formatPriceUSD(product.lowest_price)}` : '—'}
           </p>
           {(product.retailers_count ?? 0) > 0 && (
-            <span className="text-[10px] text-[#75624e]">
+            <span className="text-[10px] text-[#6e756e]">
               {product.retailers_count} {product.retailers_count === 1 ? 'store' : 'stores'}
             </span>
           )}

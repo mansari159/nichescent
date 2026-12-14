@@ -44,15 +44,15 @@ export default async function HousePage({ params }: { params: { slug: string } }
       />
 
       {/* Cream zone — house story + fragrances */}
-      <div style={{ backgroundColor: '#f5ede0' }}>
+      <div style={{ backgroundColor: '#eae6df' }}>
         <div className="max-w-5xl mx-auto px-8 py-16">
           {/* Story */}
           {house.story && (
             <div className="mb-16 max-w-2xl">
-              <p className="font-mono text-[10px] tracking-[0.25em] uppercase mb-4" style={{ color: '#B8762A' }}>
+              <p className="font-mono text-[10px] tracking-[0.25em] uppercase mb-4" style={{ color: '#b5924c' }}>
                 The House
               </p>
-              <p className="font-body text-lg leading-relaxed" style={{ color: '#3a2e22' }}>
+              <p className="font-body text-lg leading-relaxed" style={{ color: '#2d332e' }}>
                 {house.story}
               </p>
             </div>
@@ -60,13 +60,13 @@ export default async function HousePage({ params }: { params: { slug: string } }
 
           {/* DNA quote */}
           {house.signature_dna && (
-            <blockquote className="font-display text-2xl italic mb-16" style={{ color: '#1e1610', borderLeft: '3px solid #B8762A', paddingLeft: '1.5rem' }}>
+            <blockquote className="font-display text-2xl italic mb-16" style={{ color: '#141c17', borderLeft: '3px solid #b5924c', paddingLeft: '1.5rem' }}>
               {house.signature_dna}
             </blockquote>
           )}
 
           {/* Fragrance grid */}
-          <h2 className="font-mono text-[10px] tracking-[0.25em] uppercase mb-8" style={{ color: '#8a7560' }}>
+          <h2 className="font-mono text-[10px] tracking-[0.25em] uppercase mb-8" style={{ color: '#6e756e' }}>
             Fragrances ({fragrances?.length ?? 0})
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">

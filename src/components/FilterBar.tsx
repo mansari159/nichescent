@@ -53,7 +53,7 @@ export default function FilterBar({ navigatesToSearch = false }: Props) {
   const hasActive = Object.values(current).some(Boolean)
 
   return (
-    <div className="sticky top-16 z-20 bg-[#f5ede0]/95 backdrop-blur-md border-b border-[#e0cdb5]/70 py-3.5 shadow-neu-cream-sm">
+    <div className="sticky top-16 z-20 bg-[#eae6df]/95 backdrop-blur-md border-b border-[#d4cec3]/70 py-3.5 shadow-neu-cream-sm">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center gap-2.5 overflow-x-auto scrollbar-hide pb-1">
 
@@ -115,10 +115,10 @@ function FilterSelect({ label, active, onChange, value, options }: {
       <select
         value={value}
         onChange={e => onChange(e.target.value)}
-        className={`appearance-none rounded-xl text-xs pl-3.5 pr-8 py-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A] transition-all duration-200 whitespace-nowrap ${
+        className={`appearance-none rounded-xl text-xs pl-3.5 pr-8 py-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b5924c] transition-all duration-200 whitespace-nowrap ${
           active
-            ? 'neu-inset-cream font-medium text-[#1e1610]'
-            : 'neu-btn-cream text-[#3a2e22]'
+            ? 'neu-inset-cream font-medium text-[#141c17]'
+            : 'neu-btn-cream text-[#2d332e]'
         }`}
       >
         {options.map(o => (

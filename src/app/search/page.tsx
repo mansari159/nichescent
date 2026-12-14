@@ -36,14 +36,14 @@ export default async function SearchPage({ searchParams }: { searchParams: Recor
   const q = searchParams.q ?? '';
 
   return (
-    <div style={{ backgroundColor: '#141008', minHeight: '100vh', paddingTop: '4rem' }}>
+    <div style={{ backgroundColor: '#111a15', minHeight: '100vh', paddingTop: '4rem' }}>
       <div className="max-w-7xl mx-auto px-8 py-12">
         <SearchBar variant="dark" className="mb-6 max-w-2xl" />
         <Suspense><FilterPanel className="mb-8" /></Suspense>
-        <p className="font-mono text-[9px] tracking-widest uppercase mb-8" style={{ color: '#8a7060' }}>
+        <p className="font-mono text-[9px] tracking-widest uppercase mb-8" style={{ color: '#849689' }}>
           {total} fragrance{total !== 1 ? 's' : ''}{q ? ` matching "${q}"` : ''}
         </p>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-px">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {fragrances.map((f, i) => (
             <Link key={f.id} href={`/fragrance/${f.slug}`}>
               <FragranceCard fragrance={f} priority={i < 4} />
@@ -51,7 +51,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Recor
           ))}
         </div>
         {fragrances.length === 0 && (
-          <p className="font-mono text-[11px] tracking-widest uppercase text-center py-24" style={{ color: '#8a7060' }}>
+          <p className="font-mono text-[11px] tracking-widest uppercase text-center py-24" style={{ color: '#849689' }}>
             No fragrances found — try a different search.
           </p>
         )}

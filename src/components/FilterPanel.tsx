@@ -45,7 +45,7 @@ export default function FilterPanel({ className = '' }: FilterPanelProps) {
 
   const ChipRow = ({ label, items, paramKey }: { label: string; items: string[]; paramKey: string }) => (
     <div className="mb-3.5">
-      <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-2" style={{ color: '#9a8370' }}>{label}</p>
+      <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-2" style={{ color: '#849689' }}>{label}</p>
       <div className="flex flex-wrap gap-2">
         {items.map(item => {
           const isActive = active(paramKey, item);
@@ -54,10 +54,10 @@ export default function FilterPanel({ className = '' }: FilterPanelProps) {
               key={item}
               onClick={() => toggle(paramKey, item)}
               className={`font-mono text-[9px] tracking-wide uppercase px-3.5 py-1.5 rounded-xl transition-all duration-150 ${
-                isActive ? 'neu-inset-dark border-[#B8762A]/70' : 'neu-btn-dark hover:border-[#B8762A]/40'
+                isActive ? 'neu-inset-dark border-[#b5924c]/70' : 'neu-btn-dark hover:border-[#b5924c]/40'
               }`}
               style={{
-                color: isActive ? '#B8762A' : '#a89380',
+                color: isActive ? '#b5924c' : '#a89380',
               }}
             >
               {LABEL[item] ?? item}
@@ -76,7 +76,7 @@ export default function FilterPanel({ className = '' }: FilterPanelProps) {
 
       {/* Sort */}
       <div>
-        <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-2" style={{ color: '#9a8370' }}>Sort</p>
+        <p className="font-mono text-[9px] tracking-[0.2em] uppercase mb-2" style={{ color: '#849689' }}>Sort</p>
         <div className="flex flex-wrap gap-2">
           {SORT_OPTIONS.map(({ value, label }) => {
             const isActive = active('sort', value);
@@ -85,10 +85,10 @@ export default function FilterPanel({ className = '' }: FilterPanelProps) {
                 key={value}
                 onClick={() => toggle('sort', value)}
                 className={`font-mono text-[9px] tracking-wide uppercase px-3.5 py-1.5 rounded-xl transition-all duration-150 ${
-                  isActive ? 'neu-inset-dark border-[#B8762A]/70' : 'neu-btn-dark hover:border-[#B8762A]/40'
+                  isActive ? 'neu-inset-dark border-[#b5924c]/70' : 'neu-btn-dark hover:border-[#b5924c]/40'
                 }`}
                 style={{
-                  color: isActive ? '#B8762A' : '#a89380',
+                  color: isActive ? '#b5924c' : '#a89380',
                 }}
               >
                 {label}

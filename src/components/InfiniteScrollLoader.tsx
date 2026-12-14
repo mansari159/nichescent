@@ -23,12 +23,12 @@ function SkeletonCard() {
     <div className="neu-card-cream p-3 flex flex-col animate-pulse">
       <div className="neu-image-stage-cream aspect-square" />
       <div className="pt-3.5 px-1 pb-1 flex flex-col flex-1 min-h-0">
-        <div className="h-3 bg-[#e0cdb5]/60 rounded mb-2 w-12" />
-        <div className="h-4 bg-[#e0cdb5]/60 rounded mb-3 w-full" />
-        <div className="h-4 bg-[#e0cdb5]/60 rounded mb-3 w-3/4" />
-        <div className="mt-auto flex items-center justify-between pt-3 border-t border-[#e0cdb5]/60">
-          <div className="h-3 bg-[#e0cdb5]/60 rounded w-16" />
-          <div className="h-3 bg-[#e0cdb5]/60 rounded w-12" />
+        <div className="h-3 bg-[#d4cec3]/60 rounded mb-2 w-12" />
+        <div className="h-4 bg-[#d4cec3]/60 rounded mb-3 w-full" />
+        <div className="h-4 bg-[#d4cec3]/60 rounded mb-3 w-3/4" />
+        <div className="mt-auto flex items-center justify-between pt-3 border-t border-[#d4cec3]/60">
+          <div className="h-3 bg-[#d4cec3]/60 rounded w-16" />
+          <div className="h-3 bg-[#d4cec3]/60 rounded w-12" />
         </div>
       </div>
     </div>
@@ -158,7 +158,7 @@ export default function InfiniteScrollLoader({
             <div className="flex flex-col items-center gap-3">
               <button
                 onClick={loadMore}
-                className="neu-btn-cream text-[#3a2e22] hover:text-[#1e1610] text-xs tracking-widest uppercase px-10 py-3.5"
+                className="neu-btn-cream text-[#2d332e] hover:text-[#141c17] text-xs tracking-widest uppercase px-10 py-3.5"
               >
                 Load more {category}
               </button>

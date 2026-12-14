@@ -131,9 +131,9 @@ export default async function BrandPage({ params }: Props) {
                     The Story of {brand.name}
                   </h2>
                   {brand.signature_style && (
-                    <div className="mt-8 p-5 border-l-4 border-gold-400">
-                      <p className="text-[10px] tracking-widest uppercase text-obsidian-400 mb-2">Signature Style</p>
-                      <p className="font-serif text-lg text-obsidian-700 font-light italic">&ldquo;{brand.signature_style}&rdquo;</p>
+                    <div className="neu-inset-cream mt-8 p-5 border-l-4 border-[#b5924c]">
+                      <p className="text-[10px] tracking-widest uppercase text-[#6e756e] mb-2">Signature Style</p>
+                      <p className="font-serif text-lg text-[#141c17] font-light italic">&ldquo;{brand.signature_style}&rdquo;</p>
                     </div>
                   )}
                 </div>
@@ -156,13 +156,13 @@ export default async function BrandPage({ params }: Props) {
                   <Link
                     key={note}
                     href={`/note/${noteSlug(note)}`}
-                    className="group flex items-center gap-2 border border-obsidian-200 hover:border-gold-400 bg-white px-4 py-2.5 transition-all"
+                    className="neu-btn-cream group flex items-center gap-2 px-4 py-2.5"
                   >
                     <span
                       className="w-3 h-3 rounded-full shrink-0"
                       style={{ background: NOTE_COLORS[note.toLowerCase()] ?? '#8B7355' }}
                     />
-                    <span className="text-sm text-obsidian-700 group-hover:text-gold-700 transition-colors">{note}</span>
+                    <span className="text-sm text-[#2d332e] group-hover:text-[#b5924c] transition-colors">{note}</span>
                   </Link>
                 ))}
               </div>

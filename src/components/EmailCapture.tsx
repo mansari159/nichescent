@@ -77,7 +77,7 @@ export default function EmailCapture({
           onChange={e => { setEmail(e.target.value); setStatus('idle'); setErrorMsg('') }}
           placeholder={placeholder}
           disabled={status === 'loading'}
-          className="neu-inset-cream flex-1 px-4 py-3 text-sm text-[#1e1610] placeholder:text-[#8a7560] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8762A] disabled:opacity-60 transition-all"
+          className="neu-inset-cream flex-1 px-4 py-3 text-sm text-[#141c17] placeholder:text-[#6e756e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b5924c] disabled:opacity-60 transition-all"
           aria-label="Email address"
           required
         />

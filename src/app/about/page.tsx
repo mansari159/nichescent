@@ -69,17 +69,17 @@ export default async function AboutPage() {
       </section>
 
       {/* ── Stats ─────────────────────────────────────────────────────────── */}
-      <section className="bg-obsidian-900 border-y border-obsidian-800">
-        <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
+      <section className="bg-[#18241d] border-y border-[#293b30]">
+        <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
           {[
             { value: `${(fragCount ?? 0).toLocaleString()}+`, label: 'Fragrances Tracked' },
             { value: `${brandCount ?? 0}+`, label: 'Niche Brands' },
             { value: '50+', label: 'Countries' },
             { value: 'Daily', label: 'Price Updates' },
           ].map(stat => (
-            <div key={stat.label}>
-              <p className="font-serif text-4xl text-cream mb-1">{stat.value}</p>
-              <p className="text-[10px] tracking-widest uppercase text-obsidian-500">{stat.label}</p>
+            <div key={stat.label} className="neu-inset-dark p-5">
+              <p className="font-serif text-4xl text-[#f0f4ef] mb-1">{stat.value}</p>
+              <p className="text-[10px] tracking-widest uppercase text-[#849689]">{stat.label}</p>
             </div>
           ))}
         </div>
@@ -87,30 +87,30 @@ export default async function AboutPage() {
 
       {/* ── You're Early ──────────────────────────────────────────────────── */}
       <section className="py-24 max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          <div>
-            <p className="label-overline text-obsidian-400 mb-3">Early Access</p>
-            <h2 className="font-serif text-4xl text-obsidian-900 font-light mb-6">You&apos;re Early.</h2>
-            <p className="text-base text-obsidian-600 leading-relaxed mb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="neu-card-cream p-8">
+            <p className="label-overline text-[#6e756e] mb-3">Early Access</p>
+            <h2 className="font-serif text-4xl text-[#141c17] font-light mb-6">You&apos;re Early.</h2>
+            <p className="text-base text-[#2d332e] leading-relaxed mb-6">
               RareTrace is a new platform. We&apos;re growing the catalog daily, improving discovery features, and building toward a comprehensive niche fragrance platform unlike anything that exists.
             </p>
-            <p className="text-base text-obsidian-600 leading-relaxed">
+            <p className="text-base text-[#2d332e] leading-relaxed">
               Being early means you help shape what this becomes. Tell us which brands are missing. Request features. Share the fragrances you can&apos;t find anywhere else.
             </p>
           </div>
 
-          <div>
-            <p className="label-overline text-obsidian-400 mb-4">Roadmap</p>
+          <div className="neu-card-cream p-8">
+            <p className="label-overline text-[#6e756e] mb-4">Roadmap</p>
             <ul className="space-y-3">
               {ROADMAP.map(item => (
                 <li key={item.label} className="flex items-center gap-3">
                   <span className={`w-2 h-2 rounded-full shrink-0 ${
-                    item.status === 'live' ? 'bg-green-500' : 'bg-obsidian-200'
+                    item.status === 'live' ? 'bg-green-600' : 'bg-[#d4cec3]'
                   }`} />
-                  <span className={`text-sm ${item.status === 'live' ? 'text-obsidian-700' : 'text-obsidian-400'}`}>
+                  <span className={`text-sm ${item.status === 'live' ? 'text-[#141c17]' : 'text-[#6e756e]'}`}>
                     {item.label}
                     {item.status === 'live' && (
-                      <span className="ml-2 text-[9px] tracking-widest uppercase text-green-500">Live</span>
+                      <span className="ml-2 text-[9px] tracking-widest uppercase text-green-600">Live</span>
                     )}
                   </span>
                 </li>
@@ -121,16 +121,16 @@ export default async function AboutPage() {
       </section>
 
       {/* ── How It Works ──────────────────────────────────────────────────── */}
-      <section className="bg-parchment py-24">
+      <section className="bg-[#e2ddd4] py-24">
         <div className="max-w-7xl mx-auto px-6">
-          <p className="label-overline text-obsidian-400 mb-2">How it works</p>
-          <h2 className="font-serif text-4xl text-obsidian-900 font-light mb-14">Four steps to discovery</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <p className="label-overline text-[#6e756e] mb-2">How it works</p>
+          <h2 className="font-serif text-4xl text-[#141c17] font-light mb-14">Four steps to discovery</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {HOW_IT_WORKS.map(step => (
-              <div key={step.n}>
-                <p className="font-serif text-5xl text-obsidian-100 font-light mb-4">{step.n}</p>
-                <h3 className="font-serif text-xl text-obsidian-900 font-light mb-3">{step.heading}</h3>
-                <p className="text-sm text-obsidian-500 leading-relaxed">{step.body}</p>
+              <div key={step.n} className="neu-card-cream p-6">
+                <p className="font-serif text-5xl text-[#b5924c]/40 font-light mb-4">{step.n}</p>
+                <h3 className="font-serif text-xl text-[#141c17] font-light mb-3">{step.heading}</h3>
+                <p className="text-sm text-[#2d332e] leading-relaxed">{step.body}</p>
               </div>
             ))}
           </div>

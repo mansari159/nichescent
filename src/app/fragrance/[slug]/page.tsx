@@ -90,8 +90,8 @@ export default async function FragrancePage({ params }: { params: { slug: string
             {/* Clone backlink */}
             {original && (
               <div className="neu-inset-cream mb-6 p-4">
-                <p className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: '#75624e' }}>Clone of</p>
-                <Link href={`/fragrance/${original.slug}`} className="font-display text-lg hover:text-[#B8762A] transition-colors" style={{ color: 'var(--cream-heading)' }}>
+                <p className="font-mono text-[9px] tracking-widest uppercase mb-1" style={{ color: '#6e756e' }}>Clone of</p>
+                <Link href={`/fragrance/${original.slug}`} className="font-display text-lg hover:text-[#b5924c] transition-colors" style={{ color: 'var(--cream-heading)' }}>
                   {original.name} — {original.house_name}
                 </Link>
               </div>
@@ -105,7 +105,7 @@ export default async function FragrancePage({ params }: { params: { slug: string
                 { label: 'Rating', value: frag.community_rating ? `${frag.community_rating}/10` : '—' },
               ].map(({ label, value }) => (
                 <div key={label} className="neu-inset-cream p-3">
-                  <p className="font-mono text-[8px] tracking-widest uppercase mb-1" style={{ color: '#75624e' }}>{label}</p>
+                  <p className="font-mono text-[8px] tracking-widest uppercase mb-1" style={{ color: '#6e756e' }}>{label}</p>
                   <p className="font-mono text-sm" style={{ color: 'var(--cream-heading)' }}>{String(value)}</p>
                 </div>
               ))}

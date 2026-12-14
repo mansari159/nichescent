@@ -8,19 +8,19 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center px-6 py-24 text-center"
-      style={{ backgroundColor: '#141008' }}
+      style={{ backgroundColor: '#111a15' }}
     >
       <div className="neu-card-dark p-10 sm:p-14 max-w-md w-full">
         <p
           className="font-display font-light leading-none mb-4"
-          style={{ fontSize: '96px', color: '#3a2a1a' }}
+          style={{ fontSize: '96px', color: '#293b30' }}
         >
           500
         </p>
-        <h1 className="font-display text-3xl sm:text-4xl font-light mb-3" style={{ color: '#f2e8d8' }}>
+        <h1 className="font-display text-3xl sm:text-4xl font-light mb-3" style={{ color: '#f0f4ef' }}>
           Something went wrong.
         </h1>
-        <p className="font-body text-base mb-8 max-w-sm mx-auto" style={{ color: '#9a8370' }}>
+        <p className="font-body text-base mb-8 max-w-sm mx-auto" style={{ color: '#849689' }}>
           An unexpected error occurred. Please try again or get in touch if the problem persists.
         </p>
         <div className="flex flex-wrap gap-3 justify-center">
@@ -33,7 +33,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
           <Link
             href="/"
             className="neu-btn-dark font-mono text-[10px] tracking-widest uppercase px-6 py-2.5"
-            style={{ color: '#9a8370' }}
+            style={{ color: '#849689' }}
           >
             Go home
           </Link>

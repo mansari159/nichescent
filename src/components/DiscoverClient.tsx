@@ -158,13 +158,13 @@ export default function DiscoverClient({ initialFragrances, initialTotal }: Disc
 
             {loading && (
               <div className="text-center py-8">
-                <p className="font-mono text-[10px] tracking-widest uppercase" style={{ color: '#8a7060' }}>Loading…</p>
+                <p className="font-mono text-[10px] tracking-widest uppercase" style={{ color: '#849689' }}>Loading…</p>
               </div>
             )}
 
             {fragrances.length === 0 && !loading && (
               <div className="text-center py-24">
-                <p className="font-mono text-[11px] tracking-widest uppercase" style={{ color: '#8a7060' }}>
+                <p className="font-mono text-[11px] tracking-widest uppercase" style={{ color: '#849689' }}>
                   No fragrances found — try adjusting the filters.
                 </p>
               </div>

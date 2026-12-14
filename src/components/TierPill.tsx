@@ -15,7 +15,7 @@ interface TierPillProps {
 }
 
 export default function TierPill({ tier, className = '' }: TierPillProps) {
-  const cfg = TIER_CONFIG[tier] ?? { label: tier, color: '#8a7060' };
+  const cfg = TIER_CONFIG[tier] ?? { label: tier, color: '#849689' };
   return (
     <span
       className={`tier-pill ${className}`}

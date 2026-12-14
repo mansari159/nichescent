@@ -72,14 +72,14 @@ export default function HouseVideoHero({ cityName, houseName, storyLine, fallbac
         className="relative z-10 h-full flex flex-col justify-end pb-16 px-8 max-w-5xl mx-auto"
         style={{ opacity }}
       >
-        <p className="font-mono text-[10px] tracking-[0.25em] uppercase mb-4" style={{ color: '#B8762A' }}>
+        <p className="font-mono text-[10px] tracking-[0.25em] uppercase mb-4" style={{ color: '#b5924c' }}>
           {cityName}
         </p>
-        <h1 className="font-display text-5xl md:text-7xl font-light mb-6" style={{ color: '#f2e8d8' }}>
+        <h1 className="font-display text-5xl md:text-7xl font-light mb-6" style={{ color: '#f0f4ef' }}>
           {houseName}
         </h1>
         {storyLine && (
-          <p className="font-body text-lg max-w-xl font-light" style={{ color: '#e0d0b8' }}>
+          <p className="font-body text-lg max-w-xl font-light" style={{ color: '#dce3dc' }}>
             {storyLine}
           </p>
         )}

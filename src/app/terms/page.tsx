@@ -8,19 +8,20 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="max-w-3xl mx-auto px-6 py-16">
-      <nav className="text-sm text-obsidian-400 mb-10 flex items-center gap-2">
-        <Link href="/" className="hover:text-obsidian-600">Home</Link>
-        <span>/</span>
-        <span className="text-obsidian-700">Terms of Service</span>
-      </nav>
+    <div className="pt-24 pb-16 px-6 bg-[#eae6df] min-h-screen">
+      <div className="neu-card-cream max-w-3xl mx-auto p-8 sm:p-12">
+        <nav className="text-sm text-[#6e756e] mb-8 flex items-center gap-2">
+          <Link href="/" className="hover:text-[#141c17]">Home</Link>
+          <span>/</span>
+          <span className="text-[#141c17]">Terms of Service</span>
+        </nav>
 
-      <p className="text-xs tracking-widest uppercase text-obsidian-400 mb-3">Legal</p>
-      <h1 className="font-serif text-5xl font-light text-obsidian-900 mb-8 leading-tight">
-        Terms of Service
-      </h1>
+        <p className="text-xs tracking-widest uppercase text-[#b5924c] mb-3">Legal</p>
+        <h1 className="font-serif text-4xl sm:text-5xl font-light text-[#141c17] mb-8 leading-tight">
+          Terms of Service
+        </h1>
 
-      <div className="space-y-6 text-obsidian-600 text-[15px] leading-relaxed">
+        <div className="space-y-6 text-[#2d332e] text-[15px] leading-relaxed">
         <p>
           By using RareTrace, you agree to these terms. Please read them carefully.
         </p>
@@ -60,9 +61,10 @@ export default function TermsPage() {
           </a>.
         </p>
 
-        <p className="text-sm text-obsidian-400 mt-10 border-t border-obsidian-100 pt-6">
+        <p className="text-sm text-[#6e756e] mt-10 border-t border-[#d4cec3] pt-6">
           Last updated: March 2026
         </p>
+        </div>
       </div>
     </div>
   )

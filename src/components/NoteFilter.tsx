@@ -79,14 +79,14 @@ export default function NoteFilter({ notes }: Props) {
 
       {/* Selected pills */}
       {selectedNotes.length > 0 && (
-        <div className="flex flex-wrap gap-1 mb-3">
+        <div className="flex flex-wrap gap-1.5 mb-3">
           {selectedNotes.map(slug => {
             const note = notes.find(n => n.slug === slug)
             return note ? (
               <button
                 key={slug}
                 onClick={() => toggleNote(slug, false)}
-                className="text-[10px] bg-gold-500 text-white px-2 py-0.5 rounded-full flex items-center gap-1 hover:bg-gold-600 transition-colors"
+                className="neu-btn-amber text-[10px] px-2.5 py-0.5 rounded-full flex items-center gap-1"
               >
                 {note.name}
                 <span className="text-white/80">×</span>

@@ -28,11 +28,11 @@ export default async function OriginsPage() {
     .map(([code, count]) => ({ code, count }));
 
   return (
-    <div style={{ backgroundColor: '#141008', minHeight: '100vh', paddingTop: '4rem' }}>
+    <div style={{ backgroundColor: '#111a15', minHeight: '100vh', paddingTop: '4rem' }}>
       <div className="max-w-7xl mx-auto px-8 py-16">
-        <p className="font-mono text-[10px] tracking-[0.3em] uppercase mb-4" style={{ color: '#B8762A' }}>Explore</p>
-        <h1 className="font-display text-5xl md:text-7xl font-light mb-4" style={{ color: '#f2e8d8' }}>Origins</h1>
-        <p className="font-body text-lg mb-16" style={{ color: '#8a7060' }}>
+        <p className="font-mono text-[10px] tracking-[0.3em] uppercase mb-4" style={{ color: '#b5924c' }}>Explore</p>
+        <h1 className="font-display text-5xl md:text-7xl font-light mb-4" style={{ color: '#f0f4ef' }}>Origins</h1>
+        <p className="font-body text-lg mb-16" style={{ color: '#849689' }}>
           Fragrance traditions by country — from Grasse to Kannauj to Dubai.
         </p>
 
@@ -43,11 +43,11 @@ export default async function OriginsPage() {
               href={`/origin/${code.toLowerCase()}`}
               className="neu-card-dark p-6 group hover:-translate-y-0.5"
             >
-              <p className="font-display text-2xl mb-1 transition-colors group-hover:text-[#B8762A]"
-                style={{ color: '#f2e8d8' }}>
+              <p className="font-display text-2xl mb-1 transition-colors group-hover:text-[#b5924c]"
+                style={{ color: '#f0f4ef' }}>
                 {code}
               </p>
-              <p className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#9a8370' }}>
+              <p className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#849689' }}>
                 {count} house{count !== 1 ? 's' : ''}
               </p>
             </Link>

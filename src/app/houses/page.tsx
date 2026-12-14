@@ -69,12 +69,12 @@ export default async function HousesPage() {
                     href={`/house/${h.slug}`}
                     className="neu-card-dark p-5 group hover:-translate-y-0.5"
                   >
-                    <p className="font-display text-lg mb-1 transition-colors duration-200 group-hover:text-[#B8762A]"
+                    <p className="font-display text-lg mb-1 transition-colors duration-200 group-hover:text-[#b5924c]"
                       style={{ color: 'var(--dark-heading)' }}>
                       {h.name}
                     </p>
                     {h.origin_country && (
-                      <p className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#9a8370' }}>
+                      <p className="font-mono text-[9px] tracking-widest uppercase" style={{ color: '#849689' }}>
                         {h.origin_country}
                       </p>
                     )}

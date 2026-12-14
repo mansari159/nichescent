@@ -191,12 +191,12 @@ export default function VibesPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {HOW_TO_CHOOSE.map(item => (
               <div key={item.step} className="neu-card-cream p-6 flex gap-6">
-                <span className="font-serif text-5xl text-[#B8762A]/40 font-light shrink-0 leading-none">
+                <span className="font-serif text-5xl text-[#b5924c]/40 font-light shrink-0 leading-none">
                   {item.step}
                 </span>
                 <div>
-                  <h3 className="font-serif text-xl text-[#1e1610] font-light mb-2">{item.heading}</h3>
-                  <p className="text-sm text-[#3a2e22] leading-relaxed">{item.body}</p>
+                  <h3 className="font-serif text-xl text-[#141c17] font-light mb-2">{item.heading}</h3>
+                  <p className="text-sm text-[#2d332e] leading-relaxed">{item.body}</p>
                 </div>
               </div>
             ))}
